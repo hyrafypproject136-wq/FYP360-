@@ -7,6 +7,8 @@ import { loadProposals, supervisorReview, type ProposalEvent } from '../../lib/p
 import { errorMessage } from '../../lib/supabase'
 import { Button, EmptyState, ErrorBox, Field, Modal, ModalActions, Panel, cx, textareaCls, useAsync } from '../../components/ui'
 import { IdeaTabs, ProposalDetail, ProposalHistory, ProposalStatusBadge, ProposalSteps } from '../../proposals/shared'
+import { AnalysisPanel, SimilarityBadge } from '../../components/nlp'
+import { analyzeGroup } from '../../lib/nlpApi'
 
 export default function ReviewPage() {
   const { groupId } = useParams()
@@ -23,6 +25,7 @@ export default function ReviewPage() {
   const [eventsError, setEventsError] = useState<string | null>(null)
   const [dialog, setDialog] = useState<null | 'endorse' | 'revision'>(null)
   const [comment, setComment] = useState('')
+  const [checking, setChecking] = useState(false)
   const { error, busy, attempt } = useAsync()
 
   useEffect(() => {
@@ -36,6 +39,24 @@ export default function ReviewPage() {
   const canReview = group.proposal_status === 'submitted'
   const members = data.members.filter((m) => m.group_id === group.id)
   const current = proposals.find((p) => p.slot === slot)
+  const analysis = current ? data.analyses.find((a) => a.proposal_id === current.id) : undefined
+  const resolve = (pid: string) => {
+    const p = data.proposals.find((x) => x.id === pid)
+    const g = p && data.groups.find((x) => x.id === p.group_id)
+    return p && g ? `${g.code} · Idea ${p.slot}: ${p.title}` : null
+  }
+  const check = async () => {
+    setChecking(true)
+    try {
+      await analyzeGroup(group.id)
+      await reload()
+      toast('Originality check finished.')
+    } catch (e) {
+      toast(`Check failed: ${errorMessage(e)}`)
+    } finally {
+      setChecking(false)
+    }
+  }
 
   const send = async () => {
     const ok = await attempt(async () => (await supervisorReview(group.id, dialog!, dialog === 'endorse' ? recommended : null, comment, notes), true))
@@ -68,9 +89,11 @@ export default function ReviewPage() {
 
       <div className="grid xl:grid-cols-[1.6fr_1fr] gap-5 items-start">
         <Panel
-          title={<IdeaTabs value={slot} onChange={setSlot} proposals={proposals} mark={(p) => (p && p.slot === recommended ? <Star size={12} className="text-accent fill-accent" /> : null)} />}
+          title={<IdeaTabs value={slot} onChange={setSlot} proposals={proposals} mark={(p) => (p && p.slot === recommended ? <Star size={12} className="text-kiet-orange fill-kiet-orange" /> : null)} />}
+          action={current && <SimilarityBadge analysis={analysis} settings={data.settings} proposal={current} />}
         >
           <ProposalDetail proposal={canReview && current ? { ...current, supervisor_note: null, recommended: false } : current} slot={slot} approved={current?.id === group.approved_proposal_id} />
+          {current && <div className="mt-5"><AnalysisPanel analysis={analysis} proposal={current} settings={data.settings} resolve={resolve} onCheck={check} busy={checking} /></div>}
           {canReview && current && (
             <div className="mt-5 pt-5 border-t border-card-border flex flex-col gap-4">
               <Field label={`Your note on idea ${slot} (the group will see it)`}>

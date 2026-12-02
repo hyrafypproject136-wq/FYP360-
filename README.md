@@ -15,6 +15,15 @@ The look follows the KIET academic design (navy sidebar, orange accents, white c
 - **Jury member:** dashboard, assigned projects, **project dossier**, **rubric evaluation form** (draft → submit, marks per student), my evaluations, conflict-of-interest declaration, change requests, settings.
 - **Student group:** dashboard and journey, 3 proposals (abstract 200–250 words + APIs), uploads (documents 20 MB, video 50 MB, late uploads blocked), meetings, change requests, results, announcements.
 
+## AI features (NLP)
+Runs on **Supabase's free built-in AI model (gte-small)** — no paid API key.
+- **Originality check:** every idea is compared by meaning with this year's ideas and **316 past FYPs** (public lists from IBA Karachi, UET Taxila and FUUAST). Shows a similarity %, the closest projects and the shared key terms. Students can check before submitting.
+- **AI feedback:** abstract length, measurable objectives, outcomes, tech stack and APIs.
+- **Approval rule:** ideas at or above the "too similar" limit (default 70 %) need a written reason to approve.
+- **Supervisor & jury recommendation:** staff ranked by how well their expertise matches the idea, with workload and conflicts.
+- **Risk monitor:** early warning from absences, missed or late uploads, proposal delays, no recent meetings and unsigned declarations.
+- **Similarity report:** printable / PDF per group.
+
 ## Marks
 | Phase | Parts | Total |
 |---|---|---|
@@ -29,7 +38,7 @@ npm install
 cp .env.example .env.local   # add your Supabase URL and anon key
 npm run dev                  # http://localhost:3002
 ```
-Testing steps: [TESTING.md](TESTING.md)
+Testing steps: [TESTING.md](TESTING.md) · AI archive data: [data/fyp-archive.json](data/fyp-archive.json) (`node scripts/import_archive.mjs`)
 
 ## Tech
 React 19 · TypeScript · Vite · Tailwind CSS v4 · Supabase (PostgreSQL, Auth, Storage, Edge Functions, Row Level Security)

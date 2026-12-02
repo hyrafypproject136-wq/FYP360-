@@ -7,6 +7,7 @@ import { useAuth } from '../auth/AuthProvider'
 import { StaffDataProvider, useStaff } from '../staff/StaffData'
 import { evalStatus, juryGroups, nextComponent } from '../staff/jury'
 import { Spinner } from '../components/ui'
+import { groupRisk } from '../lib/risk'
 import { WindowFrame, type Alert, type NavItem, type NavSection } from './WindowFrame'
 
 function Shell() {
@@ -61,6 +62,11 @@ function Shell() {
     for (const g of pendingEvals) {
       const c = nextComponent(data, g.id, phase, me)
       alerts.push({ id: `e-${g.id}`, title: `${g.code}: ${juryComponentLabel[c]}`, detail: evalStatus(data, g.id, c, me) === 'draft' ? 'Draft saved — finish and submit.' : 'Not started yet.', to: `/staff/projects/${g.id}/evaluate/${c}` })
+    }
+  if (data)
+    for (const g of supervised) {
+      const r = groupRisk(g, data.members.filter((m) => m.group_id === g.id), data.marks, data.work, data.settings, data.panel.schedule)
+      if (r.level === 'high') alerts.push({ id: `r-${g.id}`, title: `${g.code} is at high risk`, detail: r.reasons[0]?.text, to: `/staff/projects/${g.id}` })
     }
   if (changes) alerts.push({ id: 'changes', title: `${changes} change request${changes === 1 ? '' : 's'} waiting for you`, to: '/staff/changes' })
 

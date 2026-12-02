@@ -48,6 +48,13 @@ Tip: use one normal window and private (incognito) windows, so each role stays s
 3. **Results** → check the numbers → **Publish FYP-1**.
 4. Student window → **Results** shows marks and every step.
 
+## 7b. AI features (NLP)
+- **Student → Proposals:** press **Check originality**. Each idea gets a similarity badge; open an idea to see the closest projects, shared terms and suggestions. Copy a past project's title (e.g. "AI Medical Chatbot") to see a high score.
+- **Supervisor → Proposal reviews** and **Coordinator → Proposals → a group:** the same AI panel, plus **Similarity report** (print / save as PDF).
+- **Coordinator:** approving an idea at 70 %+ asks for a written reason.
+- **Coordinator → Groups → a group → AI recommendation:** press **Update staff profiles**; staff are ranked by expertise match (staff add expertise in Settings).
+- **Coordinator → AI insights → Risk monitor** and **Past projects** (CSV import, Generate AI vectors).
+
 ## 8. FYP-2 (optional)
 - Admin → **Settings** → "Phase running now" = **FYP-2**.
 - Repeat meetings + jury marks for FYP-2.
@@ -65,6 +72,8 @@ Tip: use one normal window and private (incognito) windows, so each role stays s
 | Command | What it does |
 |---|---|
 | `node scripts/jurytest.mjs` | 28 checks for the jury portal (run after `uiseed.mjs --rich`) |
+| `node scripts/nlptest.mjs` | 19 checks for the AI features (run after `uiseed.mjs --rich`) |
+| `node scripts/import_archive.mjs` | Loads `data/fyp-archive.json` into the past projects archive |
 | `node scripts/fulltest.mjs` | 55 automatic database checks, then cleans up after itself |
 | `node scripts/uiseed.mjs --rich` | Loads ready-made test accounts (`zz-ui-…`) and a full dummy workflow |
 | `node scripts/uiseed.mjs --clean` | Removes that test data |

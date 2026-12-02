@@ -7,9 +7,10 @@ import { loadMarksData, type MarksData } from '../lib/marksApi'
 import { loadWorkflow, type WorkflowData } from '../lib/workflowApi'
 import { loadAssignedGroups } from '../pages/portal/portalApi'
 import { loadJuryData, type JuryData } from '../lib/juryApi'
+import { loadAnalyses, type ProposalAnalysis } from '../lib/nlpApi'
 import { useToast } from '../components/Toast'
 
-export type StaffData = Awaited<ReturnType<typeof loadAssignedGroups>> & { proposals: Proposal[]; marks: MarksData; settings: Settings; work: WorkflowData; panel: JuryData }
+export type StaffData = Awaited<ReturnType<typeof loadAssignedGroups>> & { proposals: Proposal[]; marks: MarksData; settings: Settings; work: WorkflowData; panel: JuryData; analyses: ProposalAnalysis[] }
 
 interface StaffValue {
   data: StaffData | null
@@ -26,8 +27,8 @@ export function StaffDataProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null)
   const reload = useCallback(async () => {
     try {
-      const [g, proposals, marks, settings, work, panel] = await Promise.all([loadAssignedGroups(), loadVisibleProposals(), loadMarksData(), loadSettings(), loadWorkflow(), loadJuryData()])
-      setData({ ...g, proposals, marks, settings, work, panel })
+      const [g, proposals, marks, settings, work, panel, analyses] = await Promise.all([loadAssignedGroups(), loadVisibleProposals(), loadMarksData(), loadSettings(), loadWorkflow(), loadJuryData(), loadAnalyses()])
+      setData({ ...g, proposals, marks, settings, work, panel, analyses })
       setError(null)
     } catch (e) {
       setError(errorMessage(e))

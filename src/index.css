@@ -88,4 +88,12 @@ body {
   .toast-in { animation: none; }
 }
 
+ /* Printing (similarity report): only the page content */
+@media print {
+  aside, header.sticky, .no-print { display: none !important; }
+  body { background: #fff; }
+  main { padding: 0 !important; }
+  .lg\:pl-\[260px\] { padding-left: 0 !important; }
+}
+
 :focus-visible { outline: 3px solid rgb(253 122 18 / 0.45); outline-offset: 2px; }

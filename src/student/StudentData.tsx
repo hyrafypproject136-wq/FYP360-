@@ -9,6 +9,7 @@ import { loadMyRecord, type MyRecord } from '../lib/marksApi'
 import { loadWorkflow, type WorkflowData } from '../lib/workflowApi'
 import { useToast } from '../components/Toast'
 import { loadSchedule, type ScheduleSlot } from '../lib/juryApi'
+import { loadAnalyses, type ProposalAnalysis } from '../lib/nlpApi'
 
 type GroupData = Awaited<ReturnType<typeof loadMyGroup>>
 export interface StudentData extends GroupData {
@@ -18,6 +19,7 @@ export interface StudentData extends GroupData {
   settings: Settings
   work: WorkflowData
   schedule: ScheduleSlot[]
+  analyses: ProposalAnalysis[]
 }
 
 interface StudentValue {
@@ -38,8 +40,8 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
   const reload = useCallback(async () => {
     if (!user?.groupId) return
     try {
-      const [g, p, record, settings, work, schedule] = await Promise.all([loadMyGroup(user.groupId), loadProposals(user.groupId), loadMyRecord(user.groupId), loadSettings(), loadWorkflow(), loadSchedule()])
-      setData({ ...g, ...p, record, settings, work, schedule })
+      const [g, p, record, settings, work, schedule, analyses] = await Promise.all([loadMyGroup(user.groupId), loadProposals(user.groupId), loadMyRecord(user.groupId), loadSettings(), loadWorkflow(), loadSchedule(), loadAnalyses(user.groupId)])
+      setData({ ...g, ...p, record, settings, work, schedule, analyses })
       setError(null)
     } catch (e) {
       setError(errorMessage(e))

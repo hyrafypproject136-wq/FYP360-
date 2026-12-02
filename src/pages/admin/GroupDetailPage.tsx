@@ -6,6 +6,7 @@ import { GroupDialog, GroupLoginDialog, GroupStatusDialog, ResetPasswordDialog, 
 import { deleteLogin, moveStudent, setGroupStatus, setJury, setLead, updateGroup } from '../../lib/adminApi'
 import { Avatar, Badge, Button, EmptyState, Panel, StatusBadge, cx, formatDate, inputCls } from '../../components/ui'
 import { StatText, StatTile } from '../../components/kiet'
+import { RecommendPanel } from '../../components/RecommendPanel'
 import { statusLabel } from '../../proposals/shared'
 import { marksConfig, phaseLabel } from '../../lib/marksApi'
 import { fmtWhen } from '../../lib/juryApi'
@@ -237,6 +238,14 @@ export default function GroupDetailPage() {
               </select>
             )}
           </Panel>
+
+          <RecommendPanel
+            groupId={group.id}
+            active={active}
+            hasIdea={data.analyses.some((a) => a.group_id === group.id)}
+            onSupervisor={(sid) => run(() => updateGroup(group.id, { supervisor_id: sid }), 'Supervisor assigned.')}
+            onJury={(jid) => run(() => setJury(group.id, [...currentJury, jid], currentJury), 'Added to the jury.')}
+          />
 
           {/* Jury */}
           <Panel title="Jury" action={juryDirty && <span className="text-xs text-warn">Not saved</span>}>

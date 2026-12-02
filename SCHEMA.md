@@ -221,6 +221,40 @@ erDiagram
         timestamptz updated_at
     }
 
+    project_archive {
+        uuid id PK
+        text title "past FYP title"
+        text summary "short summary in our words"
+        text domain
+        text_array tech
+        int year
+        text institution
+        text source_url
+        text_array keywords
+        vector embedding "384-dim, gte-small"
+        bool has_vector
+    }
+
+    proposal_analysis {
+        uuid proposal_id PK, FK
+        uuid group_id FK
+        text text_hash
+        vector embedding "384-dim, gte-small"
+        text_array keywords
+        jsonb matches "closest projects + shared terms"
+        numeric max_score "0-100"
+        jsonb feedback "AI suggestions"
+        timestamptz analyzed_at
+    }
+
+    staff_embeddings {
+        uuid profile_id PK, FK
+        text text_hash
+        text_array keywords
+        vector embedding "expertise vector"
+        timestamptz updated_at
+    }
+
     app_settings {
         text key PK "weights, pass mark, current phase..."
         text value
@@ -261,11 +295,15 @@ erDiagram
     groups ||--o{ jury_conflicts : "has"
     profiles ||--o{ jury_conflicts : "declares"
     groups ||--o{ evaluation_schedule : "scheduled"
+    proposals ||--o| proposal_analysis : "AI analysis"
+    groups ||--o{ proposal_analysis : "has"
+    profiles ||--o| staff_embeddings : "expertise vector"
 ```
 
 ## Notes
 - **Standalone tables:** `announcements`, `app_settings` and `audit_log` have no foreign keys. Announcements reach groups through a trigger that writes `notifications`.
 - **`*_by` columns** (`created_by`, `reviewed_by`, `entered_by`, `signed_by`, `jury_by`, `coord_by`) hold the staff member's `profiles.id`.
+- **AI / NLP:** Supabase's built-in `gte-small` model (Edge Function `nlp-analyze`) turns proposals, past projects and staff expertise into 384-number meaning vectors stored with `pgvector`. Similarity = cosine similarity, scaled to 0–100 %. `project_archive` holds 316 past FYPs collected from public lists (IBA, UET Taxila, FUUAST) with source links.
 - **Jury rubric:** 4 criteria worth 30% / 20% / 30% / 20% of the component (clarity, problem & scope, technical understanding, response to questions). Submitting writes `evaluation_marks`; with several jury members each student gets the average.
 - **Marks:** FYP-1 = advisor 30 (average of `session_attendance.mark`) + proposal 10 + internal 60, ×0.4. FYP-2 = advisor 10 + internal 30 + external 20. Weights are in `app_settings`.
 - **Files** live in the private Storage bucket `submissions`, at `<group_id>/<deliverable_id>/<file>`.

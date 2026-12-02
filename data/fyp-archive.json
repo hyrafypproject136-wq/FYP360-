@@ -1,0 +1,2981 @@
+[
+ {
+  "title": "MedQR",
+  "summary": "Mobile app that keeps patients' medical records, prescriptions and medicine schedules on a blockchain and lets doctors open them by scanning a QR code.",
+  "domain": "Blockchain",
+  "tech": [
+   "Flutter",
+   "Node.js",
+   "Ethereum"
+  ],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "RecruitRanks",
+  "summary": "Web platform that streamlines hiring for applicants, recruiters and admins, ranking candidates for each job.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "SmartGrader",
+  "summary": "Checks students' short written answers automatically with NLP so grading is faster and more consistent.",
+  "domain": "Natural language processing",
+  "tech": [
+   "Python",
+   "NLP"
+  ],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "Learn n Track",
+  "summary": "Platform connecting students with affordable tutors and career guidance, and tracking their learning progress.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "EternaTech–Predictive Maintenance",
+  "summary": "Predicts the remaining useful life of machines from sensor data so maintenance can be planned before breakdowns.",
+  "domain": "Machine learning",
+  "tech": [
+   "Machine learning"
+  ],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "Quantum Query Complexity",
+  "summary": "Research on new promise problems for the Bernstein–Vazirani quantum algorithm and how they affect query efficiency.",
+  "domain": "Other",
+  "tech": [],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "AR based Virtual Try-On Platform",
+  "summary": "Augmented reality app that lets shoppers try beauty products on their own face before buying.",
+  "domain": "AR/VR",
+  "tech": [
+   "Augmented reality"
+  ],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "Visual Search",
+  "summary": "Image-based product search for a retail brand, so customers find items by photo instead of text filters.",
+  "domain": "Computer vision",
+  "tech": [
+   "Deep learning"
+  ],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "Urdu Braille Recognition System",
+  "summary": "Mobile app that photographs Urdu Braille pages and converts them into readable Urdu text.",
+  "domain": "Computer vision",
+  "tech": [
+   "Computer vision"
+  ],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "FYP Management Application",
+  "summary": "System that manages final year projects for students, supervisors and the coordinator: proposals, meetings and evaluations.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "Elev8.ai–Financial Advisory System",
+  "summary": "AI assistant that gives new retail investors personalised investment advice without a human advisor.",
+  "domain": "Artificial intelligence",
+  "tech": [
+   "Machine learning"
+  ],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "Smart Parking System",
+  "summary": "Sensor-based parking system that shows free spots in offices, schools and malls to cut congestion.",
+  "domain": "Internet of Things",
+  "tech": [
+   "IoT"
+  ],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "AutoFloor.ai–Floor Plan Generator",
+  "summary": "Web app that generates residential floor plan blueprints from text descriptions using diffusion models.",
+  "domain": "Artificial intelligence",
+  "tech": [
+   "Stable Diffusion"
+  ],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "AI Gym Instructor",
+  "summary": "Mobile fitness app that detects body pose with a camera and corrects exercise form in real time.",
+  "domain": "Computer vision",
+  "tech": [
+   "CNN",
+   "Pose estimation"
+  ],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "Indoor Navigation for Indus Hospital",
+  "summary": "Augmented reality indoor navigation that guides visitors through a large hospital building.",
+  "domain": "AR/VR",
+  "tech": [
+   "Azure Spatial Anchors"
+  ],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "SSRS report generation tool (HBL)",
+  "summary": "Web portal that generates and shares daily banking transaction reports automatically instead of by email.",
+  "domain": "Web application",
+  "tech": [
+   "SSRS"
+  ],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "Skills Targeted Assessment and Review",
+  "summary": "Assessment platform that tests targeted skills and reviews student performance in detail.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "Home Health Module (HHC) For IHHN",
+  "summary": "Mobile app for a hospital's home health care service: booking home visits, patient records and staff schedules.",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "An app that re-defines retail experience",
+  "summary": "Fashion retail app that links online and physical stores for an omnichannel shopping experience.",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "X-ray Auto Reporting for IHHN",
+  "summary": "Deep learning model that reads chest X-rays to detect pneumonia and drafts a report.",
+  "domain": "Computer vision",
+  "tech": [
+   "Deep learning"
+  ],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "SIS–A Women's Security App",
+  "summary": "Personal safety app for women with emergency alerts, live location sharing and unsafe-area warnings.",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "HSE Web App",
+  "summary": "Health, safety and environment reporting system that extracts information from unstructured PDF reports with NLP.",
+  "domain": "Natural language processing",
+  "tech": [
+   "NLP"
+  ],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "Bone Bank Module",
+  "summary": "Hospital system that tracks bone graft stock so surgeons can check availability quickly.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "Employee Training Portal",
+  "summary": "Learning management system for staff training courses, progress tracking and certificates.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2023-24.pdf"
+ },
+ {
+  "title": "AdVisory",
+  "summary": "AI marketing assistant for small businesses that writes ads, analyses competitors' ads and optimises the ad budget.",
+  "domain": "Artificial intelligence",
+  "tech": [
+   "Angular",
+   "Node.js",
+   "Flask",
+   "GPT",
+   "Stable Diffusion"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "AI Agents - Flomny",
+  "summary": "Multi-agent platform where users build custom automated workflows across apps, including their own API integrations.",
+  "domain": "Artificial intelligence",
+  "tech": [
+   "LLM"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "APIfy – A No-Code API Management Platform",
+  "summary": "No-code SaaS tool to create, deploy and monitor APIs over a database, with automatic documentation.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "Blind Navigation System",
+  "summary": "Mobile app that detects obstacles in real time and gives voice directions to visually impaired users.",
+  "domain": "Computer vision",
+  "tech": [
+   "Object detection"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "DataVeritas",
+  "summary": "Data governance platform for data quality checks, data cataloguing and access control in organisations.",
+  "domain": "Data science",
+  "tech": [],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "Default Prediction Model",
+  "summary": "Machine learning model that predicts whether corporate borrowers will default on bank loans.",
+  "domain": "Machine learning",
+  "tech": [
+   "Machine learning"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "Edu-Rev",
+  "summary": "Personalised online learning platform for O/A-Level and IGCSE students aligned with their curriculum.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "Envi",
+  "summary": "No-code data visualisation and business intelligence tool for small businesses without BI staff.",
+  "domain": "Data science",
+  "tech": [],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "ETL/ELT Pipeline / Dataflow",
+  "summary": "Data pipeline that chooses between ETL and ELT automatically based on the dataset and system load.",
+  "domain": "Data science",
+  "tech": [
+   "AI scheduling"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "Federated Learning - NeuroSymbolic AI",
+  "summary": "Privacy-preserving intrusion detection for IoT networks combining federated learning with symbolic reasoning.",
+  "domain": "Cyber security",
+  "tech": [
+   "Federated learning"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "ForeStock – Stock Price Forecaster",
+  "summary": "Stock price forecasting that combines historical prices with news sentiment using machine learning.",
+  "domain": "Machine learning",
+  "tech": [
+   "Machine learning",
+   "NLP"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "Game-Based Recruitment Assessment",
+  "summary": "Short games that replace long personality tests (MBTI, Big Five) in recruitment.",
+  "domain": "Game development",
+  "tech": [],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "Harf Ba Harf",
+  "summary": "Urdu speech transcription with speaker identification (diarization) for conversations.",
+  "domain": "Natural language processing",
+  "tech": [
+   "Speech recognition"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "HDV – AI-Based Video Enhancement System",
+  "summary": "Desktop app that upscales, denoises and sharpens low-resolution videos with deep learning.",
+  "domain": "Computer vision",
+  "tech": [
+   "Deep learning"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "Indus Sahulat – Real-Time Ambulance Dispatch System",
+  "summary": "Emergency app that dispatches the nearest ambulance in real time and alerts nearby hospitals.",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "IntelliClaim – AI-Powered Vehicle Damage Assessment for Insurance Claims",
+  "summary": "Detects and grades car damage from photos to speed up insurance claims.",
+  "domain": "Computer vision",
+  "tech": [
+   "YOLOv8"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "Intelliscore – AI-Based Credit Scoring System",
+  "summary": "AI credit scoring that uses wider data sources for fairer, real-time credit decisions.",
+  "domain": "Machine learning",
+  "tech": [
+   "Machine learning"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "Jolyne – AI-Powered Psychiatric Assistant",
+  "summary": "Assistant for mental health professionals that analyses patients' text, face and voice to monitor emotional state.",
+  "domain": "Artificial intelligence",
+  "tech": [
+   "NLP",
+   "Computer vision"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "LLM Auto Pentester – Autonomous Penetration Testing using Large Language Models",
+  "summary": "Uses large language models to run penetration tests automatically for small businesses.",
+  "domain": "Cyber security",
+  "tech": [
+   "LLM"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "NeuralTrace – AI-Powered Memory Assistant for Cognitive Disorders",
+  "summary": "Mobile assistant that helps people with dementia recall conversations, find items and keep routines.",
+  "domain": "Artificial intelligence",
+  "tech": [],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "OrthoVision – AI-Powered Dental Diagnostic and Management System",
+  "summary": "Detects dental problems such as cavities from X-rays and manages dental clinic records.",
+  "domain": "Computer vision",
+  "tech": [
+   "Deep learning"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "Rawangi – Smart Public Transport Companion for Karachi",
+  "summary": "Public transport app for Karachi with live bus tracking, arrival times and route planning.",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "RecruitWise – AI-Powered Conversational Interviewing & Resume Screening Engine",
+  "summary": "Screens resumes semantically and runs AI interviews with proctoring to shortlist job candidates.",
+  "domain": "Natural language processing",
+  "tech": [
+   "NLP"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "Satellite-Based Crop Yield Predictor – CNN-Driven Agricultural Forecasting for Pakistan",
+  "summary": "Predicts rice, wheat and maize yields in Pakistan from satellite images using CNNs.",
+  "domain": "Machine learning",
+  "tech": [
+   "CNN",
+   "Satellite imagery"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "SocialBrain – AI-Driven Trend-Based Social Media Content Scheduler",
+  "summary": "Plans a 30-day social media content calendar from current trends using large language models.",
+  "domain": "Artificial intelligence",
+  "tech": [
+   "LLM"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "VidSense – NLP-Based Intelligent Video Summarization and Accessibility Tool",
+  "summary": "Summarises educational videos and adds accessibility features using NLP on transcripts.",
+  "domain": "Natural language processing",
+  "tech": [
+   "NLP"
+  ],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "Vroo – Secure & Sustainable Ride-Sharing Platform for Trusted Communities",
+  "summary": "Ride-sharing app limited to members of the same organisation, matching drivers and riders on similar routes.",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2024,
+  "institution": "IBA Karachi",
+  "source_url": "https://smcs.iba.edu.pk/pdf/fyp-catalogue-2024-25.pdf"
+ },
+ {
+  "title": "Muhafiz: Unmanned Aerial Vehicle",
+  "summary": "Drone surveillance that uses a CNN on streamed video to flag unusual activity such as wall climbing and raise alarms.",
+  "domain": "Computer vision",
+  "tech": [
+   "OpenCV",
+   "Python",
+   "CNN"
+  ],
+  "year": 2018,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "3D Animated Short Film",
+  "summary": "Animated short film made with design and editing software to share a philosophical message.",
+  "domain": "Other",
+  "tech": [
+   "After Effects",
+   "Illustrator",
+   "Photoshop",
+   "Premiere"
+  ],
+  "year": 2018,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Plant's Disease Diagnostic using UAV & Smartphones",
+  "summary": "Drone and smartphone images analysed with machine vision to find crop diseases so farmers can target pesticide use.",
+  "domain": "Computer vision",
+  "tech": [
+   "MATLAB",
+   "Android",
+   "Python"
+  ],
+  "year": 2018,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Face Makeover Application for Multi Mobility Platform",
+  "summary": "Mobile app that analyses skin from a face photo, applies virtual makeup, recommends products and finds nearby sellers.",
+  "domain": "Mobile application",
+  "tech": [
+   "Xamarin",
+   "Machine learning",
+   "AWS"
+  ],
+  "year": 2018,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Real-time Enhancement of Foggy Live Video for Driver Safety",
+  "summary": "Removes fog from live road video frame by frame so drivers see more clearly.",
+  "domain": "Computer vision",
+  "tech": [
+   "OpenCV",
+   "Python",
+   "Raspberry Pi"
+  ],
+  "year": 2018,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Virtual tour with deformable object-rendering",
+  "summary": "Compares rendering methods for a VR virtual tour in terms of cost, immersion and visual quality.",
+  "domain": "AR/VR",
+  "tech": [
+   "Unreal Engine",
+   "3ds Max"
+  ],
+  "year": 2018,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Hazy Glimpse Crook (HGC)",
+  "summary": "Assistive device for visually impaired people that detects obstacles with a camera and reports them by Bluetooth audio, with location tracking.",
+  "domain": "Computer vision",
+  "tech": [
+   "Bluetooth",
+   "Image processing"
+  ],
+  "year": 2018,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Sehat Clinic",
+  "summary": "Clinic system where patients book or cancel appointments online and view their reports and scans.",
+  "domain": "Web application",
+  "tech": [
+   "Laravel",
+   "PHP",
+   "Bootstrap"
+  ],
+  "year": 2018,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Home Services by One Call",
+  "summary": "Web app for booking household services at home with a single call.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2018,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "TALKFINITY – Talk Beyond Boundaries",
+  "summary": "Mobile app that translates each speaker's speech into the other person's language during a conversation.",
+  "domain": "Natural language processing",
+  "tech": [
+   "Android",
+   "Java"
+  ],
+  "year": 2018,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Virtual Experimental Lab",
+  "summary": "Virtual 3D chemistry lab where students perform experiments safely without real equipment.",
+  "domain": "AR/VR",
+  "tech": [
+   "Unity 3D",
+   "3ds Max"
+  ],
+  "year": 2018,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "IoT based Control System for Smart Homes",
+  "summary": "Wi-Fi sensors and a web interface to automate and control home and office appliances.",
+  "domain": "Internet of Things",
+  "tech": [
+   "Node.js",
+   "MQTT",
+   "PHP",
+   "AWS"
+  ],
+  "year": 2018,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Intelligent Exam Monitoring System using AI",
+  "summary": "AI system that watches students during exams to detect cheating.",
+  "domain": "Artificial intelligence",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Video/Audio Dubber with Automatic Transcription, Translation, TTS and Lip Synchronization",
+  "summary": "Dubs videos by transcribing, translating and re-speaking them with speech matched to lip movement.",
+  "domain": "Natural language processing",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "LazyEye Care",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "CityWatch",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Empowering Smart Living through Device Customization and App-Centric Control",
+  "summary": "Residents customise smart home devices and control them from one app.",
+  "domain": "Internet of Things",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Crypto Haven Estate Web 3.0",
+  "summary": "Web3 real estate platform built on blockchain.",
+  "domain": "Blockchain",
+  "tech": [
+   "Web3"
+  ],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Crowd Funding: TenderVote Proposals",
+  "summary": "Crowdfunding where backers vote on submitted proposals.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "AI Voice Assistant",
+  "summary": "Voice-controlled personal assistant powered by AI.",
+  "domain": "Artificial intelligence",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Logistics Services Application",
+  "summary": "Application for booking and tracking logistics services.",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Sign Language Recognition System",
+  "summary": "Recognises sign language gestures from video to help signers communicate.",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Sarcasm Detection and Text Aspect Analysis on Restaurant Reviews",
+  "summary": "Detects sarcasm and aspect-level sentiment in restaurant reviews.",
+  "domain": "Natural language processing",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "E-bus Tracking App",
+  "summary": "Mobile app for tracking buses in real time.",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Chefbot",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Self-healing Network Infrastructure",
+  "summary": "Network infrastructure that detects and repairs faults by itself.",
+  "domain": "Cloud computing",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Personalized Health and Wellness Web App",
+  "summary": "Web app giving users personalised health and wellness plans.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Plant Leaf Disease Severity Estimation App",
+  "summary": "Estimates how severe a disease is on a plant leaf from its photo.",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Deepfake Detection Web App",
+  "summary": "Web app that checks whether images or videos are deepfakes.",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Inventory optimization using AI",
+  "summary": "Uses AI to forecast demand and optimise stock levels.",
+  "domain": "Artificial intelligence",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Real-Time Eye Disease Detection",
+  "summary": "Detects eye diseases from live camera input.",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2020,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Android application for early fall detection of elderly people using smart watches",
+  "summary": "Uses smartwatch sensors to detect falls of elderly people and alert family.",
+  "domain": "Mobile application",
+  "tech": [
+   "Android"
+  ],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Aerial surveillance through drones",
+  "summary": "Drone-based aerial surveillance system.",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Budgerigar Breeding Management System",
+  "summary": "Keeps records of budgerigar birds, pairs and breeding.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Ratings.pk",
+  "summary": "Website for rating and reviewing businesses in Pakistan.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Course Corner: Online Courses Management system with Android App",
+  "summary": "Online course management system with a companion Android app.",
+  "domain": "Web application",
+  "tech": [
+   "Android"
+  ],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Driver Drowsiness Detection",
+  "summary": "Detects driver drowsiness from a camera and sounds an alarm.",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Wi-Fi remote control of smart TV using iOS device",
+  "summary": "Controls a smart TV from an iPhone over Wi-Fi.",
+  "domain": "Internet of Things",
+  "tech": [
+   "iOS"
+  ],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Screen mirroring of Smart TV using iOS device",
+  "summary": "Mirrors an iPhone screen onto a smart TV.",
+  "domain": "Mobile application",
+  "tech": [
+   "iOS"
+  ],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Campus Management System",
+  "summary": "Manages campus operations such as students, courses and staff.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Faculty Evaluation QEC",
+  "summary": "Online faculty evaluation for the quality enhancement cell.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Online recruitment system",
+  "summary": "Online job applications and recruitment for a university.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Bulletin Board System (BBS) for UET Students and Employees",
+  "summary": "Online bulletin board for university students and staff.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Prediction and Classification of diseases based on biological data (DNA, Protein, Gene Expression)",
+  "summary": "Classifies diseases from biological data such as DNA and gene expression.",
+  "domain": "Machine learning",
+  "tech": [],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Educational app for kids learning",
+  "summary": "Mobile app that teaches young children through games and lessons.",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Plant Image Recognition on Android Mobile",
+  "summary": "Identifies plants from photos on an Android phone.",
+  "domain": "Computer vision",
+  "tech": [
+   "Android"
+  ],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Plant/Crops Disease Identification using Leaf Images",
+  "summary": "Identifies crop diseases from photos of leaves.",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Advanced encryption using Android",
+  "summary": "Android app that encrypts files and messages.",
+  "domain": "Cyber security",
+  "tech": [
+   "Android"
+  ],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Cyber security and machine learning",
+  "summary": "Applies machine learning to detect cyber attacks.",
+  "domain": "Cyber security",
+  "tech": [],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Centralised Online Blood Bank Management for the Whole Country",
+  "summary": "Nationwide system linking blood banks and donors.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "City roads and events news Android application",
+  "summary": "Android app sharing news about city roads and upcoming events.",
+  "domain": "Mobile application",
+  "tech": [
+   "Android"
+  ],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Solunar theory Android app for hunters",
+  "summary": "Android app that predicts good hunting times from moon movement.",
+  "domain": "Mobile application",
+  "tech": [
+   "Android"
+  ],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Patient to doctor assignment system for health care",
+  "summary": "Assigns patients to suitable doctors in a hospital.",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2017,
+  "institution": "UET Taxila",
+  "source_url": "https://uettaxila.edu.pk/CS/FYP.asp"
+ },
+ {
+  "title": "Campus Management System for FUUAST Islamabad",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Guidance System for Solar Consumers",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Unified B2B & B2C E-Commerce Platform",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Electricity Theft Detection using Machine Learning",
+  "summary": "",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Web Application for Tayyab Pharmacy",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "AI-Powered Suggestion Tool for UX/UI Designers",
+  "summary": "",
+  "domain": "Artificial intelligence",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "I.M.C.B. F-8/4 Islamabad Smart Campus",
+  "summary": "",
+  "domain": "Internet of Things",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Wear Virtually",
+  "summary": "",
+  "domain": "AR/VR",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "SQL Injection Detection using AI",
+  "summary": "",
+  "domain": "Cyber security",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "AgriConnect",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Quill AI: Chat with PDF and Images (Android App)",
+  "summary": "",
+  "domain": "Natural language processing",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Blockchain for Secure IoT Data Transactions",
+  "summary": "",
+  "domain": "Blockchain",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Ecommerce Website for Cosmetics & Jewellers with AI Chatbot",
+  "summary": "",
+  "domain": "Natural language processing",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Education Meet",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Social Media Sentiment Analysis for Low Resource Languages",
+  "summary": "",
+  "domain": "Natural language processing",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Mirror-Mind AI",
+  "summary": "",
+  "domain": "Artificial intelligence",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "CompatCheck",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Silverway General Transport Establishment Abu Dhabi",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Blockchain-based Cybersecurity Incident Response",
+  "summary": "",
+  "domain": "Blockchain",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Ecommerce Website for \"AL-Tahir Graphics\"",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "AI-Powered Poultry Disease Detection",
+  "summary": "",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Hospital Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Website for FIMS Marketing and Advertising",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Mermaid Simulator 3D Game",
+  "summary": "",
+  "domain": "Game development",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Gas Agency Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Website for Newton Academy",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "My Home Doctor",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "MindCare: AI-Powered Mental Health Companion",
+  "summary": "",
+  "domain": "Artificial intelligence",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "School Fusion Portal for AL-BRAQ",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "DocAmico",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Managemnt System for Al-Farabi Islamic High School Arsalan Town",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Furniture Logistics UK",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Hijab Aura: AI-powered Ecommerce Platform for Hijab Girls",
+  "summary": "",
+  "domain": "Artificial intelligence",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Resume Xtract",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "AI Medical Chatbot",
+  "summary": "",
+  "domain": "Natural language processing",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "All Water Solutions",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Crime Rate Prediction and Analysis",
+  "summary": "",
+  "domain": "Machine learning",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Plagiarism Free Content Generator",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "AI Study Sync",
+  "summary": "",
+  "domain": "Artificial intelligence",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Auto Parts Hub (Ecommerce Store for Cars Spare Parts)",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "EchoChain Pakistan (Recycling Waste Material)",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Ecommerce Website for Mehak Cloth",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Students Performance Prediction using Machine Learning",
+  "summary": "",
+  "domain": "Machine learning",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Visa Ease App",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Facial Emotions Music Recommendation",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Smart Dairy Farm Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Lost and Found Portal for Personal Belongings",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Web-based AI MediCare System",
+  "summary": "",
+  "domain": "Artificial intelligence",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Photography Event and Rental System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "AI-powered Job Search and Resume Ranking System",
+  "summary": "",
+  "domain": "Artificial intelligence",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "AI Legal Advisor",
+  "summary": "",
+  "domain": "Artificial intelligence",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Worker Hiring and Rental Equipment",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Website for \"Construction and Builders\"",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Smart Eco Plant Hub",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Glamour Girls Shoes",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Community Ride Sharing Platform",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "SkillSwap",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Laundry Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "AMD Medicine Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Digital Solution for Vistora Boutique",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Machine Learning based Healthpal Bot",
+  "summary": "",
+  "domain": "Machine learning",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Self Optimized Ecommerce Website",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Chatbot for BISE Abbotabad",
+  "summary": "",
+  "domain": "Natural language processing",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Chatbot for FUUAST",
+  "summary": "",
+  "domain": "Natural language processing",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Affiliate Marketing Website",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Interactive learning through markerless AR environment",
+  "summary": "",
+  "domain": "AR/VR",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Virtual Meeting Application",
+  "summary": "",
+  "domain": "AR/VR",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Digitazation of Tailor Shop for Khan Fabrics",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "First Person Shooter Stealth Game",
+  "summary": "",
+  "domain": "Game development",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Website for Attaullah E&S System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Website for Asif Public High School",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Face Recognition System for PARC",
+  "summary": "",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Animal Simulator 3D Game",
+  "summary": "",
+  "domain": "Game development",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Sales Alert",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Farm Fresh Marketeplace",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "HostelHunt App",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "FUUAST Alumini Portal",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Smart Classroom Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Web Application for Fly In Travel & Tour",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "ERP System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "HRM for FUUAST ISB",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "CMS for FUUAST ISB",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Online Fee Voucher System for FUUAST ISB",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Empowering beauty consumers",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Medical Cost Prediction using Machine Learning",
+  "summary": "",
+  "domain": "Machine learning",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Facial Expression Recognition using Deep Learning",
+  "summary": "",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Blood Donation Website",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Automated Number Plate Recognition (ANPR) System",
+  "summary": "",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Geriatric Homes Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Website for Bio Medical Lab",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Digital Solution for AL-Fajar Pharmacy",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Plant disease detection using deep learning",
+  "summary": "",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Virtual Mouse using Hand Gestures",
+  "summary": "",
+  "domain": "AR/VR",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Bootabazar (A Marketeplace for Plants )",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Heart Disease Prediction using Machine Learning",
+  "summary": "",
+  "domain": "Machine learning",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Hand Gesture Controlled Image Navigation in 360 Panaroma",
+  "summary": "",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Enhancing Cyber Attack Detection using Neural Network",
+  "summary": "",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Admission Portal for FUUAST ISB",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2024,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Child Vaccination Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Cafe Management System for \"Oh, My Fast Food\"",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Pose Estimation Based Fitness App",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "ScholarWave",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Job Seeking Portal for \"DULU BPO\"",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Online AL-HAMD Boutique",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "MEDEasy (Website for a Medicine Donation Project)",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Ride Sharing",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "An Integrated Digital Solution for \"The AIMS School and College\"",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "ILMGive (Website for Maddaris in Pakistan)",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Golden Land Properties & Marketing",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Food Ordering App for \"2 Wheelz Cafe\"",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Deepfake Identification using Machine Learning",
+  "summary": "",
+  "domain": "Machine learning",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Online HR Portal for \"Islamabad Packages\"",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Mobile App for \"Rafique Fabrics\"",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Website for \"AL-HAYTHAM School of Knowledge\"",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Website for Fake News Detection",
+  "summary": "",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Online Admission Portal for \"Watim Medical & Dental College\"",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "CrewUp",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Automation of \"Jamal Crockery\"",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Online Bus Reservation System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Online Jewellery App for \"Bilal Jewellers\"",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Image Bot GPT",
+  "summary": "",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Home Budget and Forecasting",
+  "summary": "",
+  "domain": "Machine learning",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Management System for Margallah Grammar School",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "The Rise of Heroes NFT Game",
+  "summary": "",
+  "domain": "Game development",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Online Real Estate Website",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "The Roadside Assistant Application",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Health Monitoring System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Android App and Admin Panel for \"Venora Drinking Water\"",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Automation of \"Power-Net\"",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Virtual Doctor (AI-based)",
+  "summary": "",
+  "domain": "Artificial intelligence",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Decentralized Car Pooling App",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Car Rental System for \"Yasir Motors\"",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Food Delivery App",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Flutter App for Interior Designing for \"Sodagar Enterprises\"",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Mughal e Azam House Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "3D FPS OFFLINE GAME",
+  "summary": "",
+  "domain": "Game development",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Skin Disease Detection using Convolutional Neural Networks",
+  "summary": "",
+  "domain": "Computer vision",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Occupational Therapy for Child",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2023,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "ANPR Web Application for Stolen Vehicles",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Learning Management System for FUUAST ISLAMABAD",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Girls Hostel Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "AI Game BOT using ML and DS",
+  "summary": "",
+  "domain": "Machine learning",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Blood Donation Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Multivendor Gym System with Sentimental Analysis",
+  "summary": "",
+  "domain": "Natural language processing",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Doctor Appointment App",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "2D Game Development in Unity",
+  "summary": "",
+  "domain": "Game development",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Breast Cancer CAD Tool",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Multi Vendor Ecommerce Store",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Bike Repairing App",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Inventory Management System for Kashmir Grocery Store",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Sentinment Analysis on Twitter Data",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Time to Change Depression and Anxiety Self Test Website",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "BeFit",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Kohsar Academy Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "E-Commerce Website",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Mobile Application for Thesis Binding",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Point of Sale (POS)",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Slef-Health Care App",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "E-Learning Application",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Diet & Nutrition Application",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "FUUAST Accounts Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Multi-Construction Services \"We Build It\"",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Online Unused Web-based System for NGOs (MDS)",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "BookYourShowz \"Cinema Tickets Booking Website\"",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Zee Square Fundraising App",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Patient Tracking System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "OnWay Service",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Online Gaming Community Platform",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Hostel Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Virtual Input System",
+  "summary": "",
+  "domain": "AR/VR",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Gas Leakage Tracking System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Automatic speech recognition (NESCOM)",
+  "summary": "",
+  "domain": "Natural language processing",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Real Time Sentiment Analysis of Digital News Content (NESCOM)",
+  "summary": "",
+  "domain": "Natural language processing",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "E-commerce Website using React JS, Node JS, and Mongo DB",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Website for \"Subhan Allah Marriage Hall\"",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2022,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Parental Central App",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "The Heading Space by RIJA",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Website for Customize Gallery",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Bike Mechanic App",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Diagnostic App",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "FITRACK",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Building Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Ride Flow",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "School Meal Pay",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "The Wood Shop",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Life Ways Rehabilitation Center",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Custom Shirt Design",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Online Hub",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "FYP Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "GRMS For FUUAST",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "YT Mart",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Drive Ledger",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Hope Bridge",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Online Photo Studio",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Al Syed Property Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Zostel Inn Hostel",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Deen Associate Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "FUUAST Admission App",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "AI-Driven Intrusion Detection System (SOC X)",
+  "summary": "",
+  "domain": "Cyber security",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Inovine's Procurement System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Fitness Gym Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Home Services Provider App",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Waste Transport Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Personal Medicine Reminder",
+  "summary": "",
+  "domain": "Other",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Personalized Travel Companion App",
+  "summary": "",
+  "domain": "Mobile application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Online Doctor Appoinment System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Online Food Ordering System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Telosity E-Commerce Store",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Online Kohsar Guest House",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "CS-FUUAST Alumni Portal",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "Rockingham Hotel Management System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ },
+ {
+  "title": "FUUAST Examination System",
+  "summary": "",
+  "domain": "Web application",
+  "tech": [],
+  "year": 2025,
+  "institution": "FUUAST Islamabad",
+  "source_url": "https://www.fuuastisb.edu.pk/fyp.aspx"
+ }
+]

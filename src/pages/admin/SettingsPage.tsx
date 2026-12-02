@@ -95,8 +95,40 @@ export default function SettingsPage() {
         </Panel>
 
         <MarksSettings />
+        <SimilaritySettings />
       </div>
     </>
+  )
+}
+
+/** Limits for the AI originality check. */
+function SimilaritySettings() {
+  const { data, reload, toast } = useAdminData()
+  const [medium, setMedium] = useState(data.settings.similarity_medium ?? '50')
+  const [high, setHigh] = useState(data.settings.similarity_high ?? '70')
+  const { error, setError, busy, attempt } = useAsync()
+  const save = async (e: FormEvent) => {
+    e.preventDefault()
+    const m = Number(medium), h = Number(high)
+    if (!(m >= 10 && m < h && h <= 99)) return setError('Use numbers like 50 and 70: "similar" must be lower than "too similar".')
+    const ok = await attempt(async () => (await saveSettings({ similarity_medium: String(m), similarity_high: String(h) }), true))
+    if (ok) {
+      await reload()
+      toast('Similarity limits saved.')
+    }
+  }
+  return (
+    <Panel title="AI originality check">
+      <form onSubmit={save} className="flex flex-col gap-4">
+        <p className="text-[13px] text-ink-3">Proposals at or above “too similar” need a written reason before you approve them.</p>
+        <div className="grid grid-cols-2 gap-4">
+          <Field label="Similar from (%)"><input type="number" min={10} max={98} value={medium} onChange={(e) => setMedium(e.target.value)} className={inputCls} /></Field>
+          <Field label="Too similar from (%)"><input type="number" min={11} max={99} value={high} onChange={(e) => setHigh(e.target.value)} className={inputCls} /></Field>
+        </div>
+        <ErrorBox message={error} />
+        <div><Button type="submit" disabled={busy}>{busy ? 'Saving…' : 'Save limits'}</Button></div>
+      </form>
+    </Panel>
   )
 }
 

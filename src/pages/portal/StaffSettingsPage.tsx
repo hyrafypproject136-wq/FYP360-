@@ -4,6 +4,7 @@ import { useAuth } from '../../auth/AuthProvider'
 import { useStaffData } from '../../staff/StaffData'
 import { changeOwnPassword } from '../../lib/adminApi'
 import { updateMyProfile } from '../../lib/juryApi'
+import { embedStaff } from '../../lib/nlpApi'
 import { Avatar, Button, ErrorBox, Field, Panel, inputCls, useAsync } from '../../components/ui'
 import { PageHeader } from '../../layouts/WindowFrame'
 
@@ -33,6 +34,8 @@ function ProfileForm() {
     if (ok) {
       await Promise.all([reload(), refresh()])
       toast('Profile saved.')
+      // Refresh the AI expertise profile used to recommend supervisors and jury (in the background).
+      embedStaff().catch(() => {})
     }
   }
 

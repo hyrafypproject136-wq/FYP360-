@@ -1,7 +1,8 @@
 import { Outlet } from 'react-router-dom'
-import { BriefcaseBusiness, Calculator, CalendarClock, FileCheck2, Flag, FolderUp, GitPullRequestArrow, Megaphone, GraduationCap, History, KeyRound, LayoutDashboard, Settings, UsersRound, X } from 'lucide-react'
+import { BookOpen, BriefcaseBusiness, Calculator, CalendarClock, FileCheck2, Flag, FolderUp, ShieldAlert, GitPullRequestArrow, Megaphone, GraduationCap, History, KeyRound, LayoutDashboard, Settings, UsersRound, X } from 'lucide-react'
 import { useAuth } from '../auth/AuthProvider'
-import { AdminDataProvider, useAdmin } from '../admin/AdminData'
+import { AdminDataProvider, membersOf, useAdmin } from '../admin/AdminData'
+import { groupRisk } from '../lib/risk'
 import { Button, Spinner } from '../components/ui'
 import { WindowFrame, type Alert, type NavSection } from './WindowFrame'
 
@@ -14,6 +15,7 @@ function AdminShell() {
   const changes = data?.work.changes.filter((c) => c.status === 'pending_coordinator').length ?? 0
   const toApprove = data?.groups.filter((g) => g.status === 'active' && g.proposal_status === 'supervisor_endorsed').length ?? 0
   const conflicts = data?.panel.conflicts.filter((c) => c.status === 'open').length ?? 0
+  const highRisk = data ? data.groups.filter((g) => g.status === 'active' && groupRisk(g, membersOf(data, g.id), data.marks, data.work, data.settings, data.panel.schedule).level === 'high').length : 0
 
   const sections: NavSection[] = [
     { title: 'Overview', items: [{ to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true }] },
@@ -32,6 +34,13 @@ function AdminShell() {
         { to: '/admin/submissions', label: 'Submissions', icon: FolderUp },
         { to: '/admin/schedule', label: 'Evaluation schedule', icon: CalendarClock },
         { to: '/admin/results', label: 'Results', icon: Calculator },
+      ],
+    },
+    {
+      title: 'AI insights',
+      items: [
+        { to: '/admin/risk', label: 'Risk monitor', icon: ShieldAlert, badge: highRisk },
+        { to: '/admin/archive', label: 'Past projects', icon: BookOpen },
       ],
     },
     {
@@ -57,6 +66,7 @@ function AdminShell() {
   if (conflicts) alerts.push({ id: 'conf', title: `${conflicts} jury conflict${conflicts === 1 ? '' : 's'} declared`, detail: 'Replace the jury member or keep them.', to: '/admin/conflicts' })
   if (changes) alerts.push({ id: 'chg', title: `${changes} change request${changes === 1 ? '' : 's'} need your decision`, to: '/admin/changes' })
   if (openRequests) alerts.push({ id: 'pw', title: `${openRequests} password request${openRequests === 1 ? '' : 's'}`, to: '/admin/requests' })
+  if (highRisk) alerts.push({ id: 'risk', title: `${highRisk} group${highRisk === 1 ? ' is' : 's are'} at high risk`, detail: 'See why on the Risk monitor.', to: '/admin/risk' })
   if (noGroup) alerts.push({ id: 'ng', title: `${noGroup} student${noGroup === 1 ? '' : 's'} not in a group`, to: '/admin/students' })
 
   const footer = data ? [data.settings.current_semester, data.settings.academic_year].filter(Boolean).join(" · ") : undefined

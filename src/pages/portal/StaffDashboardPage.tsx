@@ -9,6 +9,8 @@ import { versionsOf } from '../../lib/workflowApi'
 import { EmptyState, Panel, formatDate } from '../../components/ui'
 import { ActionLink, InfoBanner, NavyCard, ProgressBar, StatText, StatTile, StatusPill, greeting } from '../../components/kiet'
 import { ProposalStatusBadge } from '../../proposals/shared'
+import { RiskBadge } from '../../components/nlp'
+import { groupRisk } from '../../lib/risk'
 
 export default function StaffDashboardPage() {
   const { user } = useAuth()
@@ -165,7 +167,10 @@ export default function StaffDashboardPage() {
                       <div className="text-[15px] font-medium text-primary truncate">{g.name}</div>
                       <div className="text-[12px] text-ink-3">{g.code} · Lead: {leadOf(data, g.id)}</div>
                     </div>
-                    <ProposalStatusBadge status={g.proposal_status} />
+                    <div className="flex items-center gap-2 shrink-0">
+                      <RiskBadge risk={groupRisk(g, data.members.filter((m) => m.group_id === g.id), data.marks, data.work, data.settings, data.panel.schedule)} />
+                      <ProposalStatusBadge status={g.proposal_status} />
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -173,6 +178,25 @@ export default function StaffDashboardPage() {
           </Panel>
         )}
       </div>
+
+      {myJury.length > 0 && supervised.length > 0 && (
+        <Panel title="Your supervised groups">
+          <ul className="flex flex-col divide-y divide-card-border/70 -my-2">
+            {supervised.map((g) => {
+              const r = groupRisk(g, data.members.filter((m) => m.group_id === g.id), data.marks, data.work, data.settings, data.panel.schedule)
+              return (
+                <li key={g.id} className="py-3.5 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-[15px] font-medium text-primary truncate">{g.name}</div>
+                    <div className="text-[12px] text-ink-3 truncate">{g.code} · {r.reasons[0]?.text ?? 'No warning signs.'}</div>
+                  </div>
+                  <RiskBadge risk={r} />
+                </li>
+              )
+            })}
+          </ul>
+        </Panel>
+      )}
 
       {data.work.announcements.length > 0 && (
         <Panel title={<span className="flex items-center gap-2"><Megaphone size={17} className="text-kiet-orange" />From the FYP coordinator</span>}>

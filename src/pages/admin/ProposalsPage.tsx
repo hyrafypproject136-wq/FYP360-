@@ -6,6 +6,7 @@ import type { ProposalStatus } from '../../lib/adminApi'
 import { EmptyState, Panel, cx } from '../../components/ui'
 import { PageHeader } from '../../layouts/WindowFrame'
 import { ProposalStatusBadge, statusLabel } from '../../proposals/shared'
+import { SimilarityBadge } from '../../components/nlp'
 
 const tabs: { id: ProposalStatus | 'all'; label: string }[] = [
   { id: 'supervisor_endorsed', label: 'To approve' },
@@ -53,6 +54,11 @@ export default function ProposalsPage() {
                         {' · '}Supervisor: {profileName(data, g.supervisor_id) ?? '—'}
                       </div>
                     </div>
+                    {(() => {
+                      const list = data.analyses.filter((a) => a.group_id === g.id)
+                      const worst = list.sort((a, b) => b.max_score - a.max_score)[0]
+                      return worst ? <span className="hidden sm:inline"><SimilarityBadge analysis={worst} settings={data.settings} /></span> : null
+                    })()}
                     <ProposalStatusBadge status={g.proposal_status} />
                     <ChevronRight size={16} className="text-ink-3" />
                   </Link>

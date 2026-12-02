@@ -6,6 +6,9 @@ import { editableStatuses, missingFields, submitProposals } from '../../lib/prop
 import { Badge, Button, ErrorBox, Modal, ModalActions, Panel, cx, useAsync } from '../../components/ui'
 import { PageHeader } from '../../layouts/WindowFrame'
 import { ProposalDetail, ProposalHistory, ProposalStatusBadge, ProposalSteps } from '../../proposals/shared'
+import { AnalysisPanel, SimilarityBadge } from '../../components/nlp'
+import { analyzeGroup } from '../../lib/nlpApi'
+import { Sparkles } from 'lucide-react'
 
 const nextStep: Record<string, string> = {
   not_started: 'Write three different project ideas, then send them to your supervisor.',
@@ -30,12 +33,27 @@ export default function StudentProposalsPage() {
   const names = Object.fromEntries(staff.map((p) => [p.id, p.display_name]))
   const lead = members.find((m) => m.is_lead)
 
+  const [checking, setChecking] = useState(false)
+  const checkAll = async () => {
+    setChecking(true)
+    try {
+      await analyzeGroup(group.id)
+      await reload()
+      toast('Originality check finished for all ideas.')
+    } catch (e) {
+      toast(`Check failed: ${e instanceof Error ? e.message : 'unknown error'}`)
+    } finally {
+      setChecking(false)
+    }
+  }
+
   const submit = async () => {
     const ok = await attempt(async () => (await submitProposals(), true))
     if (ok) {
       setConfirm(false)
       toast('Proposals sent to your supervisor.')
-      await reload()
+      // Run the AI check so the supervisor sees it straight away (not blocking the send).
+      analyzeGroup(group.id).then(reload, () => reload())
     }
   }
 
@@ -58,6 +76,7 @@ export default function StudentProposalsPage() {
       {official && (
         <Panel className="mb-5 ring-2 ring-good/40" title={<span className="flex items-center gap-2"><Trophy size={17} className="text-good" />Your official project</span>}>
           <ProposalDetail proposal={official} slot={official.slot} approved />
+          <div className="mt-5"><AnalysisPanel analysis={data.analyses.find((a) => a.proposal_id === official.id)} proposal={official} settings={data.settings} /></div>
         </Panel>
       )}
 
@@ -76,6 +95,7 @@ export default function StudentProposalsPage() {
               <p className="text-[13px] text-ink-2 mt-1.5 line-clamp-3 flex-1">{p?.summary || 'Describe the problem, who it helps and what you will build.'}</p>
               {p?.supervisor_note && <p className="text-xs text-accent mt-2 line-clamp-2">Supervisor: {p.supervisor_note}</p>}
               {missing.length > 0 && p && <p className="text-xs text-warn mt-2">Missing: {missing.join(', ')}</p>}
+              {p && <div className="mt-3"><SimilarityBadge analysis={data.analyses.find((a) => a.proposal_id === p.id)} settings={data.settings} proposal={p} /></div>}
               <Button variant={editable ? 'primary' : 'secondary'} icon={editable ? FilePen : undefined} className="w-full mt-4" onClick={() => navigate(`/student/proposals/${slot}`)}>
                 {editable ? (p ? 'Edit idea' : 'Start idea') : 'View idea'}
                 {!editable && <ArrowRight size={15} />}
@@ -94,7 +114,10 @@ export default function StudentProposalsPage() {
                 {!group.supervisor_id ? 'You can send them once the coordinator assigns your supervisor.' : 'All three must be complete before you can send them.'}
               </div>
             </div>
-            <Button icon={Send} disabled={complete < 3 || !group.supervisor_id} onClick={() => setConfirm(true)}>Send to supervisor</Button>
+            <div className="flex gap-2 flex-wrap">
+              <Button variant="secondary" icon={Sparkles} disabled={checking || proposals.every((p) => !p.title || !p.summary)} onClick={checkAll}>{checking ? 'Checking…' : 'Check originality'}</Button>
+              <Button icon={Send} disabled={complete < 3 || !group.supervisor_id} onClick={() => setConfirm(true)}>Send to supervisor</Button>
+            </div>
           </div>
         </Panel>
       )}

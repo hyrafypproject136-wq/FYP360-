@@ -44,6 +44,9 @@ const ChangesPage = lazy(() => import('./pages/admin/ChangesPage'))
 const AnnouncementsPage = lazy(() => import('./pages/admin/AnnouncementsPage'))
 const ConflictsPage = lazy(() => import('./pages/admin/ConflictsPage'))
 const SchedulePage = lazy(() => import('./pages/admin/SchedulePage'))
+const RiskMonitorPage = lazy(() => import('./pages/admin/RiskMonitorPage'))
+const ArchivePage = lazy(() => import('./pages/admin/ArchivePage'))
+const SimilarityReportPage = lazy(() => import('./pages/admin/SimilarityReportPage'))
 const StaffDashboardPage = lazy(() => import('./pages/portal/StaffDashboardPage'))
 const JuryProjectsPage = lazy(() => import('./pages/portal/JuryProjectsPage'))
 const ProjectDossierPage = lazy(() => import('./pages/portal/ProjectDossierPage'))
@@ -121,6 +124,9 @@ export default function App() {
                 <Route path="staff" element={<StaffPage />} />
                 <Route path="proposals" element={<ProposalsPage />} />
                 <Route path="proposals/:groupId" element={<ProposalDecisionPage />} />
+                <Route path="proposals/:groupId/report" element={<SimilarityReportPage />} />
+                <Route path="risk" element={<RiskMonitorPage />} />
+                <Route path="archive" element={<ArchivePage />} />
                 <Route path="results" element={<ResultsPage />} />
                 <Route path="results/:groupId" element={<ResultsGroupPage />} />
                 <Route path="submissions" element={<DeliverablesPage />} />

@@ -5,6 +5,9 @@ import { useStudentData } from '../../student/StudentData'
 import { ABSTRACT_WORDS, editableStatuses, MIN, missingFields, saveProposal, wordCount, type ProposalDraft } from '../../lib/proposalsApi'
 import { Badge, Button, ErrorBox, Field, Panel, inputCls, textareaCls, cx, useAsync } from '../../components/ui'
 import { DOMAINS, IdeaTabs, PROJECT_TYPES, ProposalDetail } from '../../proposals/shared'
+import { AnalysisPanel, SimilarityBadge } from '../../components/nlp'
+import { analyzeGroup } from '../../lib/nlpApi'
+import { errorMessage } from '../../lib/supabase'
 
 const empty = (slot: number): ProposalDraft => ({ slot, title: '', summary: '', objectives: '', outcomes: '', project_type: '', domain: '', tech_stack: [], apis: '' })
 
@@ -32,6 +35,26 @@ function ProposalEditor() {
   const [tech, setTech] = useState('')
   const [dirty, setDirty] = useState(false)
   const { error, busy, attempt } = useAsync()
+  const [checking, setChecking] = useState(false)
+  const analysis = existing ? data.analyses.find((a) => a.proposal_id === existing.id) : undefined
+
+  // Saves (if needed), then runs the AI originality check on the group's ideas.
+  const check = async () => {
+    setChecking(true)
+    try {
+      if (dirty) {
+        await saveProposal(form)
+        setDirty(false)
+      }
+      await analyzeGroup(group.id)
+      await reload()
+      toast('Originality check finished.')
+    } catch (e) {
+      toast(`Check failed: ${errorMessage(e)}`)
+    } finally {
+      setChecking(false)
+    }
+  }
 
   // Warn before leaving the tab with unsaved changes.
   useEffect(() => {
@@ -77,7 +100,10 @@ function ProposalEditor() {
     <>
       <Link to="/student/proposals" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-3 hover:text-kiet-orange transition-colors mb-4"><ArrowLeft size={15} /> Proposals</Link>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-        <h1 className="text-[26px] font-bold tracking-tight">Idea {slot}</h1>
+        <div className="flex items-center gap-3 flex-wrap">
+          <h1 className="text-[28px] sm:text-[32px] font-light tracking-tight text-primary">Idea {slot}</h1>
+          {existing && <SimilarityBadge analysis={analysis} settings={data.settings} proposal={existing} />}
+        </div>
         <IdeaTabs value={slot} onChange={goTo} proposals={proposals} mark={(p) => (missingFields(p).length === 0 ? <span className="w-1.5 h-1.5 rounded-full bg-good" /> : null)} />
       </div>
 
@@ -85,6 +111,7 @@ function ProposalEditor() {
         <Panel>
           <p className="text-[13px] text-ink-3 mb-4 flex items-center gap-1.5"><Lock size={14} />This idea is locked while it is reviewed.</p>
           <ProposalDetail proposal={existing} slot={slot} approved={existing?.id === group.approved_proposal_id} />
+          {existing && <div className="mt-5"><AnalysisPanel analysis={analysis} proposal={existing} settings={data.settings} /></div>}
         </Panel>
       ) : (
         <form onSubmit={onSubmit}>
@@ -146,6 +173,18 @@ function ProposalEditor() {
               <ErrorBox message={error} />
             </div>
           </Panel>
+
+          <div className="mt-5">
+            <AnalysisPanel
+              analysis={analysis}
+              proposal={existing}
+              settings={data.settings}
+              onCheck={check}
+              busy={checking}
+              canCheck={form.title.trim().length > 0 && form.summary.trim().length > 0}
+            />
+            {!(form.title.trim() && form.summary.trim()) && <p className="text-[12px] text-ink-3 mt-2">Write a title and abstract to check originality.</p>}
+          </div>
 
           <div className="sticky bottom-3 mt-4 glass-strong window-shadow rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="text-[13px]">
