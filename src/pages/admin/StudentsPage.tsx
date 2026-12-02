@@ -6,6 +6,8 @@ import { StudentDialog } from '../../admin/dialogs'
 import { deleteStudent, moveStudent, type Member } from '../../lib/adminApi'
 import { Avatar, Badge, Button, EmptyState, Panel, cx, inputCls } from '../../components/ui'
 import { PageHeader } from '../../layouts/WindowFrame'
+import { StatTile } from '../../components/kiet'
+import { ShieldAlert, UserX } from 'lucide-react'
 
 export default function StudentsPage() {
   const { data, run } = useAdminData()
@@ -37,12 +39,18 @@ export default function StudentsPage() {
         actions={<Button icon={UserPlus} onClick={() => setEditing('new')}>Add student</Button>}
       />
 
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <StatTile label="Students" value={data.members.length} icon={GraduationCap} />
+        <StatTile label="Not in a group" value={noGroup} valueTone={noGroup ? 'warn' : undefined} note={noGroup ? 'Place them' : 'All placed'} icon={UserX} tone="amber" />
+        <StatTile label="Not eligible (credit hours)" value={data.members.filter((m) => !m.eligible).length} valueTone={data.members.some((m) => !m.eligible) ? 'bad' : undefined} icon={ShieldAlert} tone="red" />
+      </div>
+
       <div className="flex flex-col md:flex-row gap-3 mb-4">
         <div className="relative flex-1">
           <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3" />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search name, student ID or e-mail" aria-label="Search students" className={cx(inputCls, 'pl-10 bg-white/70')} />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search name, student ID or e-mail" aria-label="Search students" className={cx(inputCls, 'pl-10 h-11 bg-card')} />
         </div>
-        <div role="tablist" aria-label="Filter" className="flex gap-1 p-1 rounded-xl bg-black/[0.05]">
+        <div role="tablist" aria-label="Filter" className="flex gap-1 p-1 rounded-xl bg-card border border-card-border shadow-xs">
           {(['all', 'none'] as const).map((f) => (
             <button
               key={f}
@@ -50,7 +58,7 @@ export default function StudentsPage() {
               role="tab"
               aria-selected={filter === f}
               onClick={() => setParams(f === 'none' ? { filter: 'none' } : {})}
-              className={cx('h-8 px-3 rounded-lg text-[13px] whitespace-nowrap cursor-pointer', filter === f ? 'bg-white shadow-sm font-medium' : 'text-ink-2')}
+              className={cx('h-8 px-3 rounded-lg text-[13px] whitespace-nowrap cursor-pointer', filter === f ? 'bg-kiet-navy text-white shadow-sm font-medium' : 'text-ink-2 hover:bg-surface hover:text-primary')}
             >
               {f === 'all' ? `All ${data.members.length}` : `Not in a group ${noGroup}`}
             </button>
@@ -71,18 +79,18 @@ export default function StudentsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-xs text-ink-3 border-b border-black/5">
+                <tr className="text-left text-xs text-ink-3 border-b border-card-border">
                   <th className="font-medium px-5 py-3">Student</th>
                   <th className="font-medium px-3 py-3">Student ID</th>
                   <th className="font-medium px-3 py-3">Group</th>
                   <th className="px-5 py-3"><span className="sr-only">Actions</span></th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-black/5">
+              <tbody className="divide-y divide-card-border">
                 {rows.map((m) => {
                   const g = m.group_id ? groupById.get(m.group_id) : undefined
                   return (
-                    <tr key={m.id} className="hover:bg-black/[0.02]">
+                    <tr key={m.id} className="hover:bg-surface">
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-3">
                           <Avatar name={m.full_name} size={32} />
@@ -102,7 +110,7 @@ export default function StudentsPage() {
                               const to = e.target.value || null
                               run(() => moveStudent(m.id, to), to ? `${m.full_name} placed in ${groupById.get(to)?.code}.` : `${m.full_name} removed from the group.`)
                             }}
-                            className={cx('h-8 text-xs rounded-lg px-2 max-w-[230px] cursor-pointer', m.group_id ? 'bg-black/[0.05]' : 'bg-warn-soft text-warn font-medium')}
+                            className={cx('h-8 text-xs rounded-lg px-2 max-w-[230px] cursor-pointer', m.group_id ? 'bg-surface' : 'bg-warn-soft text-warn font-medium')}
                           >
                             <option value="">Not in a group</option>
                             {g && g.status !== 'active' && <option value={g.id}>{g.code} ({g.status})</option>}

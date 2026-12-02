@@ -33,10 +33,10 @@ export default function RequestsPage() {
     <>
       <PageHeader title="Password requests" subtitle="Students who forgot their password. Only you can set a new one; the old one is never shown." />
 
-      <div role="tablist" aria-label="Status" className="flex gap-1 p-1 rounded-xl bg-black/[0.05] w-fit mb-4">
+      <div role="tablist" aria-label="Status" className="flex gap-1 p-1 rounded-xl bg-card border border-card-border shadow-xs w-fit mb-4">
         {(['open', 'closed'] as const).map((t) => (
           <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-            className={cx('h-8 px-3 rounded-lg text-[13px] cursor-pointer', tab === t ? 'bg-white shadow-sm font-medium' : 'text-ink-2')}>
+            className={cx('h-8 px-3 rounded-lg text-[13px] cursor-pointer', tab === t ? 'bg-kiet-navy text-white shadow-sm font-medium' : 'text-ink-2 hover:bg-surface hover:text-primary')}>
             {t === 'open' ? `Open ${openCount}` : 'Handled'}
           </button>
         ))}
@@ -46,7 +46,7 @@ export default function RequestsPage() {
         {rows.length === 0 ? (
           <EmptyState icon={Inbox} title={tab === 'open' ? 'No open requests' : 'Nothing handled yet'} />
         ) : (
-          <ul className="divide-y divide-black/5">
+          <ul className="divide-y divide-card-border">
             {rows.map((r) => {
               const match = matchAccount(data, r)
               const group = match?.profile.role === 'group' ? data.groups.find((g) => g.account_id === match.profile.id) : undefined

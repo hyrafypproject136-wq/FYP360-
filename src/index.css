@@ -1,72 +1,91 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   FYP360 V0.1 design tokens — macOS-style glass.
+   FYP360 design tokens — KIET academic portal look (from the Remix design).
    Change colours here; every page uses these names.
    ------------------------------------------------------------------ */
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  --color-ink: #1d1d1f;          /* main text */
-  --color-ink-2: #515154;        /* secondary text */
-  --color-ink-3: #86868b;        /* hints, placeholders */
-  --color-line: rgb(0 0 0 / 0.08);
-  --color-field: rgb(0 0 0 / 0.05);
-  --color-accent: #0a72e8;       /* links, selection (macOS blue) */
-  --color-accent-soft: rgb(10 114 232 / 0.12);
-  --color-primary: #111111;      /* main buttons (black, like the login reference) */
-  --color-good: #1f8a3b;
-  --color-good-soft: rgb(31 138 59 / 0.12);
-  --color-warn: #b25e00;
-  --color-warn-soft: rgb(255 159 10 / 0.16);
-  --color-bad: #d70015;
-  --color-bad-soft: rgb(255 59 48 / 0.12);
+  /* KIET brand */
+  --color-kiet-navy: #002D71;
+  --color-kiet-navy-2: #003B85;
+  --color-kiet-orange: #FD7A12;
+  --color-kiet-orange-soft: #FFF1E5;
+  --color-kiet-cyan: #01B0F1;
+  --color-kiet-cyan-soft: #DFF5FD;
+  --color-coral: #E8705A;
 
-  --radius-window: 22px;
+  /* Surfaces */
+  --color-canvas: #F4F6F9;       /* page background */
+  --color-card: #FFFFFF;
+  --color-card-border: #E2E8F0;
+  --color-surface: #F1F5F9;      /* inputs, soft boxes */
+  --color-surface-2: #E9EEF5;
+
+  /* Text */
+  --color-ink: #1E293B;          /* main text */
+  --color-ink-2: #475569;        /* secondary text */
+  --color-ink-3: #64748B;        /* hints */
+  --color-line: #E2E8F0;
+  --color-field: #F1F5F9;
+
+  /* Actions */
+  --color-primary: #002D71;      /* main buttons, headings */
+  --color-primary-hover: #003B85;
+  --color-accent: #0369A1;       /* links, selected items (readable cyan-blue) */
+  --color-accent-soft: #E0F2FE;
+
+  /* Status */
+  --color-good: #15803D;
+  --color-good-soft: #DCFCE7;
+  --color-warn: #B26B00;
+  --color-warn-soft: #FFF4DF;
+  --color-bad: #C2392F;
+  --color-bad-soft: #FDE8E6;
 }
 
-html, body, #root { height: 100%; }
+html, body, #root { min-height: 100%; }
 
 body {
   margin: 0;
   font-family: var(--font-sans);
   color: var(--color-ink);
-  background: #2b2140;
+  background: var(--color-canvas);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Frosted glass surfaces */
-.glass {
-  background: rgb(255 255 255 / 0.62);
-  backdrop-filter: blur(28px) saturate(170%);
-  -webkit-backdrop-filter: blur(28px) saturate(170%);
-  border: 1px solid rgb(255 255 255 / 0.55);
+::selection { background: rgb(253 122 18 / 0.2); color: var(--color-kiet-navy); }
+
+/* Card surfaces (names kept from V0.1 so every page picks up the new look) */
+.glass, .glass-strong {
+  background: var(--color-card);
+  border: 1px solid var(--color-card-border);
 }
-.glass-strong {
-  background: rgb(255 255 255 / 0.8);
-  backdrop-filter: blur(30px) saturate(180%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  border: 1px solid rgb(255 255 255 / 0.6);
-}
-.glass-sidebar {
-  background: rgb(246 246 248 / 0.55);
-  backdrop-filter: blur(40px) saturate(180%);
-  -webkit-backdrop-filter: blur(40px) saturate(180%);
-}
-.window-shadow {
-  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.45), 0 0 0 0.5px rgb(0 0 0 / 0.18);
+.glass-sidebar { background: linear-gradient(to bottom, var(--color-kiet-navy), var(--color-kiet-navy-2)); }
+.window-shadow { box-shadow: 0 24px 60px -24px rgb(15 23 42 / 0.35), 0 2px 6px rgb(15 23 42 / 0.06); }
+
+/* Small uppercase label above titles */
+.eyebrow {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-/* Slideshow crossfade */
-.slide { transition: opacity 1.4s ease, transform 8s ease; }
+/* Thin scrollbars */
+.custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scroll::-webkit-scrollbar-track { background: transparent; }
+.custom-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+.custom-scroll::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
 
 @keyframes toast-in { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: none; } }
 .toast-in { animation: toast-in .25s ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
-  .slide { transition: opacity .3s linear; transform: none !important; }
   .toast-in { animation: none; }
 }
 
-:focus-visible { outline: 3px solid rgb(10 114 232 / 0.45); outline-offset: 2px; }
+:focus-visible { outline: 3px solid rgb(253 122 18 / 0.45); outline-offset: 2px; }

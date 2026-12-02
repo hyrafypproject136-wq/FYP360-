@@ -41,7 +41,7 @@ export default function StaffMarksListPage({ mode }: { mode: StaffMode }) {
         {groups.length === 0 ? (
           <EmptyState icon={icon} title={empty} />
         ) : (
-          <ul className="divide-y divide-black/5">
+          <ul className="divide-y divide-card-border">
             {groups.map((g) => {
               const members = data.members.filter((m) => m.group_id === g.id)
               let line = ''
@@ -64,7 +64,7 @@ export default function StaffMarksListPage({ mode }: { mode: StaffMode }) {
               }
               return (
                 <li key={g.id}>
-                  <Link to={`${base}/${g.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-black/[0.025]">
+                  <Link to={`${base}/${g.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-surface">
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-semibold truncate">{g.name} <span className="font-mono text-[11px] text-ink-3 font-normal">{g.code}</span></div>
                       <div className="text-xs text-ink-3 truncate">{members.length} students · {line}</div>

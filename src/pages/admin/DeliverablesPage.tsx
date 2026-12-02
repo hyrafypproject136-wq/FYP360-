@@ -63,7 +63,7 @@ function DeliverableDialog({ d, phase, onClose }: { d: Deliverable | null; phase
           <div className="flex gap-1.5 flex-wrap">
             {TEMPLATES.filter((t) => t.phase === form.phase).map((t) => (
               <button key={t.title} type="button" onClick={() => setForm((f) => ({ ...f, title: t.title, kind: t.kind, description: t.description }))}
-                className="h-7 px-2.5 rounded-full bg-black/[0.05] hover:bg-black/10 text-xs cursor-pointer">{t.title}</button>
+                className="h-7 px-2.5 rounded-full bg-surface hover:bg-surface-2 text-xs cursor-pointer">{t.title}</button>
             ))}
           </div>
         )}
@@ -156,7 +156,7 @@ export default function DeliverablesPage() {
         <Panel><EmptyState icon={Inbox} title={`No ${phaseLabel[phase]} deliverables yet`}>Add the proposal document, reports, demo video and poster with their deadlines.</EmptyState></Panel>
       ) : tab === 'setup' ? (
         <Panel padded={false}>
-          <ul className="divide-y divide-black/5">
+          <ul className="divide-y divide-card-border">
             {list.map((d) => (
               <li key={d.id} className="flex items-center gap-4 px-5 py-3.5">
                 {d.kind === 'video' ? <Film size={16} className="text-ink-3" /> : <FileText size={16} className="text-ink-3" />}
@@ -180,12 +180,12 @@ export default function DeliverablesPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-[13px]">
                 <thead>
-                  <tr className="text-left text-ink-3 border-b border-black/5">
+                  <tr className="text-left text-ink-3 border-b border-card-border">
                     <th className="font-medium px-5 py-2.5">Group</th>
                     {list.map((d) => <th key={d.id} className="font-medium px-3 py-2.5 whitespace-nowrap">{d.title}<div className="text-[11px] font-normal">{formatDate(d.due_at)}</div></th>)}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-black/5">
+                <tbody className="divide-y divide-card-border">
                   {groups.map((g) => (
                     <tr key={g.id}>
                       <td className="px-5 py-2.5">

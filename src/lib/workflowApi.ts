@@ -162,6 +162,13 @@ export async function uploadSubmission(groupId: string, d: Deliverable, file: Fi
   check(await supabase.rpc('record_submission', { p_deliverable_id: d.id, p_path: path, p_name: file.name }))
 }
 
+/** Short-lived link to a stored file (for previews). */
+export async function signedUrl(path: string, seconds = 600) {
+  const r = await supabase.storage.from('submissions').createSignedUrl(path, seconds)
+  if (r.error) throw new Error(r.error.message)
+  return r.data.signedUrl
+}
+
 /** Opens a file in a new tab. The tab opens straight away (inside the click) so pop-up blockers allow it. */
 export async function openSubmission(path: string) {
   const tab = window.open('about:blank', '_blank')

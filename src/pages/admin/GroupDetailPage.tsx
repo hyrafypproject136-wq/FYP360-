@@ -1,10 +1,15 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Ban, KeyRound, Pencil, RotateCcw, Star, Trash2, UserPlus, UsersRound, Unlink } from 'lucide-react'
+import { ArrowLeft, Ban, CalendarClock, Calculator, FileCheck2, Flag, FolderUp, KeyRound, Pencil, RotateCcw, Star, Trash2, UserPlus, UsersRound, Unlink } from 'lucide-react'
 import { groupGaps, membersOf, useAdminData } from '../../admin/AdminData'
 import { GroupDialog, GroupLoginDialog, GroupStatusDialog, ResetPasswordDialog, StudentDialog } from '../../admin/dialogs'
 import { deleteLogin, moveStudent, setGroupStatus, setJury, setLead, updateGroup } from '../../lib/adminApi'
 import { Avatar, Badge, Button, EmptyState, Panel, StatusBadge, cx, formatDate, inputCls } from '../../components/ui'
+import { StatText, StatTile } from '../../components/kiet'
+import { statusLabel } from '../../proposals/shared'
+import { marksConfig, phaseLabel } from '../../lib/marksApi'
+import { fmtWhen } from '../../lib/juryApi'
+import { deliverableState } from '../../lib/workflowApi'
 
 type Dialog = null | 'edit' | 'new-student' | 'login' | 'reset' | 'disqualify' | 'dissolve'
 
@@ -36,10 +41,16 @@ export default function GroupDetailPage() {
   const active = group.status === 'active'
   const full = members.length >= group.max_members
   const gaps = groupGaps(data, group)
+  const phase = marksConfig(data.settings).currentPhase
+  const slot = data.panel.schedule.find((x) => x.group_id === group.id && x.phase === phase)
+  const phaseDeliverables = data.work.deliverables.filter((d) => d.phase === phase)
+  const approvedCount = phaseDeliverables.filter((d) => deliverableState(data.work, d, group.id) === 'approved').length
+  const project = data.proposals.find((p) => p.id === group.approved_proposal_id)
+  const openConflicts = data.panel.conflicts.filter((c) => c.group_id === group.id && c.status === 'open')
 
   return (
     <>
-      <Link to="/admin/groups" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-2 hover:text-ink mb-4">
+      <Link to="/admin/groups" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-3 hover:text-kiet-orange transition-colors mb-4">
         <ArrowLeft size={15} /> Groups
       </Link>
 
@@ -47,12 +58,13 @@ export default function GroupDetailPage() {
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
         <div className="min-w-0">
           <div className="flex items-center gap-2 mb-1">
-            <span className="font-mono text-xs text-ink-3">{group.code}</span>
+            <span className="eyebrow text-kiet-orange">Group record · {group.code}</span>
             <StatusBadge status={group.status} />
           </div>
-          <h1 className="text-[26px] font-bold tracking-tight leading-tight">{group.name}</h1>
+          <h1 className="text-[28px] sm:text-[32px] font-light tracking-tight leading-tight text-primary">{group.name}</h1>
           <p className="text-sm text-ink-2 mt-1">
             {[group.section && `Section ${group.section}`, group.batch, group.semester].filter(Boolean).join(' · ') || 'No section set'}
+            {project && <> · <span className="text-primary font-medium">{project.title}</span></>}
           </p>
           {!active && group.status_reason && (
             <p className="mt-3 text-[13px] rounded-xl bg-bad-soft text-bad px-3.5 py-2.5">
@@ -77,6 +89,20 @@ export default function GroupDetailPage() {
         </div>
       </div>
 
+      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <StatTile label="Proposal" value={<span className="text-[17px]">{statusLabel[group.proposal_status]}</span>} icon={FileCheck2} to={`/admin/proposals/${group.id}`} />
+        <StatTile label={`${phaseLabel[phase]} deliverables`} value={`${approvedCount}/${phaseDeliverables.length}`} note="approved" icon={FolderUp} tone="green" to="/admin/submissions" />
+        <StatText label={`${phaseLabel[phase]} evaluation`} value={slot ? <>{fmtWhen(slot.starts_at)}{slot.venue && <span className="block text-[12px] font-normal text-ink-3">{slot.venue}</span>}</> : <Link to="/admin/schedule" className="text-warn hover:underline">Set a date</Link>} icon={CalendarClock} />
+        <StatTile label="Marks & results" value={<span className="text-[17px]">Open</span>} note={phaseLabel[phase]} icon={Calculator} tone="navy" to={`/admin/results/${group.id}`} />
+      </section>
+
+      {openConflicts.length > 0 && (
+        <Link to="/admin/conflicts" className="mb-5 flex items-center gap-3 rounded-xl bg-bad-soft text-bad px-4 py-3 text-[13px] hover:underline">
+          <Flag size={16} className="shrink-0" />
+          {openConflicts.map((c) => data.profiles.find((p) => p.id === c.jury_id)?.display_name ?? 'A jury member').join(', ')} declared a conflict of interest with this group. Decide in Jury conflicts.
+        </Link>
+      )}
+
       {active && gaps.length > 0 && (
         <div className="mb-5 flex items-center gap-2 flex-wrap text-[13px] text-ink-2">
           Still to do: {gaps.map((x) => <Badge key={x} tone="amber">{x}</Badge>)}
@@ -92,7 +118,7 @@ export default function GroupDetailPage() {
           {members.length === 0 ? (
             <p className="text-[13px] text-ink-3 py-4">No members yet. Add a student who has no group, or create a new one.</p>
           ) : (
-            <ul className="divide-y divide-black/5 -mx-1">
+            <ul className="divide-y divide-card-border -mx-1">
               {members.map((m) => (
                 <li key={m.id} className="px-1 py-3 flex flex-col sm:flex-row sm:items-center gap-3">
                   <div className="flex items-center gap-3 flex-1 min-w-0">
@@ -100,7 +126,7 @@ export default function GroupDetailPage() {
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-medium truncate">{m.full_name}</span>
-                        {m.is_lead && <Badge tone="green">Lead</Badge>}
+                        {m.is_lead && <Badge tone="orange">Lead</Badge>}
                       </div>
                       <div className="text-xs text-ink-3 truncate"><span className="font-mono">{m.student_id}</span> · {m.email}</div>
                     </div>
@@ -118,7 +144,7 @@ export default function GroupDetailPage() {
                           const target = data.groups.find((g) => g.id === to)
                           run(() => moveStudent(m.id, to), to ? `${m.full_name} moved to ${target?.code}.` : `${m.full_name} removed from ${group.code}.`)
                         }}
-                        className="h-8 text-xs rounded-lg bg-black/[0.05] px-2 cursor-pointer font-medium text-ink-2"
+                        className="h-8 text-xs rounded-lg bg-surface px-2 cursor-pointer font-medium text-ink-2"
                       >
                         <option value="" disabled>Move…</option>
                         <option value="__none">Remove from group</option>
@@ -164,7 +190,7 @@ export default function GroupDetailPage() {
             <p className="text-[13px] text-ink-2 mb-3">One username and password for the whole group. Members can also use “Sign in with Google” with their listed e-mail.</p>
             {account ? (
               <div className="flex flex-col gap-3">
-                <div className="rounded-xl bg-black/[0.04] px-3.5 py-2.5 font-mono text-sm"><span className="text-ink-3">Username </span>{account.username}</div>
+                <div className="rounded-xl bg-surface px-3.5 py-2.5 font-mono text-sm"><span className="text-ink-3">Username </span>{account.username}</div>
                 <div className="flex gap-2">
                   <Button variant="secondary" icon={KeyRound} onClick={() => setDialog('reset')}>Reset password</Button>
                   <Button
@@ -218,11 +244,11 @@ export default function GroupDetailPage() {
               <p className="text-[13px] text-ink-3">Create jury logins in <Link to="/admin/staff" className="text-accent">Staff accounts</Link> first.</p>
             ) : (
               <>
-                <div className="max-h-52 overflow-y-auto rounded-xl bg-black/[0.03] divide-y divide-black/5">
+                <div className="max-h-52 overflow-y-auto custom-scroll rounded-xl border border-card-border divide-y divide-card-border">
                   {juryOptions.map((p) => (
-                    <label key={p.id} className="flex items-center gap-3 px-3.5 py-2.5 text-sm cursor-pointer hover:bg-black/[0.03]">
-                      <input type="checkbox" disabled={!active} checked={jury.includes(p.id)} onChange={(e) => setJurySel(e.target.checked ? [...jury, p.id] : jury.filter((j) => j !== p.id))} className="w-4 h-4 accent-[#0a72e8]" />
-                      <span className="flex-1">{p.display_name}</span>
+                    <label key={p.id} className="flex items-center gap-3 px-3.5 py-2.5 text-sm cursor-pointer hover:bg-surface">
+                      <input type="checkbox" disabled={!active} checked={jury.includes(p.id)} onChange={(e) => setJurySel(e.target.checked ? [...jury, p.id] : jury.filter((j) => j !== p.id))} className="w-4 h-4 accent-[#002D71]" />
+                      <span className="flex-1">{p.display_name}{openConflicts.some((c) => c.jury_id === p.id) && <Flag size={13} className="inline ml-1.5 text-bad" aria-label="Declared a conflict" />}</span>
                       <span className="text-[11px] text-ink-3 capitalize">{p.role}</span>
                     </label>
                   ))}

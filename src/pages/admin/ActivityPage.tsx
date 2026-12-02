@@ -11,7 +11,9 @@ const kinds = [
   { id: 'all', label: 'All' },
   { id: 'groups', label: 'Groups' },
   { id: 'group_members', label: 'Students' },
-  { id: 'group_jury', label: 'Jury' },
+  { id: 'group_jury', label: 'Jury panel' },
+  { id: 'jury', label: 'Evaluations' },
+  { id: 'evaluation_schedule', label: 'Schedule' },
   { id: 'account', label: 'Logins' },
   { id: 'proposal', label: 'Proposals' },
   { id: 'marks', label: 'Marks' },
@@ -59,10 +61,10 @@ export default function ActivityPage() {
           <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3" />
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search activity" aria-label="Search activity" className={cx(inputCls, 'pl-10 bg-white/70')} />
         </div>
-        <div role="tablist" aria-label="Type" className="flex gap-1 p-1 rounded-xl bg-black/[0.05] overflow-x-auto">
+        <div role="tablist" aria-label="Type" className="flex gap-1 p-1 rounded-xl bg-card border border-card-border shadow-xs overflow-x-auto">
           {kinds.map((k) => (
             <button key={k.id} type="button" role="tab" aria-selected={kind === k.id} onClick={() => setKind(k.id)}
-              className={cx('h-8 px-3 rounded-lg text-[13px] whitespace-nowrap cursor-pointer', kind === k.id ? 'bg-white shadow-sm font-medium' : 'text-ink-2')}>
+              className={cx('h-8 px-3 rounded-lg text-[13px] whitespace-nowrap cursor-pointer', kind === k.id ? 'bg-kiet-navy text-white shadow-sm font-medium' : 'text-ink-2 hover:bg-surface hover:text-primary')}>
               {k.label}
             </button>
           ))}

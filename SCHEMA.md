@@ -14,6 +14,9 @@ erDiagram
         text username
         text display_name
         text contact_email
+        text phone
+        text department
+        text_array expertise
         timestamptz created_at
     }
 
@@ -186,6 +189,38 @@ erDiagram
         timestamptz created_at
     }
 
+    jury_evaluations {
+        uuid group_id PK, FK
+        text component PK "proposal / fyp1_internal / fyp2_internal"
+        uuid jury_id PK, FK
+        text status "draft / submitted"
+        jsonb scores "rubric marks per student"
+        text comments
+        timestamptz updated_at
+        timestamptz submitted_at
+    }
+
+    jury_conflicts {
+        uuid id PK
+        uuid group_id FK
+        uuid jury_id FK
+        text reason
+        text remarks
+        text status "open / replaced / dismissed"
+        text resolution
+        uuid resolved_by FK
+        timestamptz resolved_at
+        timestamptz created_at
+    }
+
+    evaluation_schedule {
+        uuid group_id PK, FK
+        text phase PK "fyp1 / fyp2"
+        timestamptz starts_at
+        text venue
+        timestamptz updated_at
+    }
+
     app_settings {
         text key PK "weights, pass mark, current phase..."
         text value
@@ -221,10 +256,16 @@ erDiagram
     groups ||--o{ change_requests : "asks"
     groups ||--o{ notifications : "receives"
     profiles |o--o{ password_reset_requests : "resolves"
+    groups ||--o{ jury_evaluations : "evaluated in"
+    profiles ||--o{ jury_evaluations : "gives"
+    groups ||--o{ jury_conflicts : "has"
+    profiles ||--o{ jury_conflicts : "declares"
+    groups ||--o{ evaluation_schedule : "scheduled"
 ```
 
 ## Notes
 - **Standalone tables:** `announcements`, `app_settings` and `audit_log` have no foreign keys. Announcements reach groups through a trigger that writes `notifications`.
 - **`*_by` columns** (`created_by`, `reviewed_by`, `entered_by`, `signed_by`, `jury_by`, `coord_by`) hold the staff member's `profiles.id`.
+- **Jury rubric:** 4 criteria worth 30% / 20% / 30% / 20% of the component (clarity, problem & scope, technical understanding, response to questions). Submitting writes `evaluation_marks`; with several jury members each student gets the average.
 - **Marks:** FYP-1 = advisor 30 (average of `session_attendance.mark`) + proposal 10 + internal 60, ×0.4. FYP-2 = advisor 10 + internal 30 + external 20. Weights are in `app_settings`.
 - **Files** live in the private Storage bucket `submissions`, at `<group_id>/<deliverable_id>/<file>`.

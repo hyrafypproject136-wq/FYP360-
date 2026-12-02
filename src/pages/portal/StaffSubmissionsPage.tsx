@@ -23,11 +23,11 @@ export default function StaffSubmissionsPage() {
 
   return (
     <>
-      <Link to="/staff/submissions" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-2 hover:text-ink mb-4"><ArrowLeft size={15} /> Submission reviews</Link>
+      <Link to="/staff/submissions" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-3 hover:text-kiet-orange transition-colors mb-4"><ArrowLeft size={15} /> Submission reviews</Link>
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
         <div className="min-w-0">
-          <div className="font-mono text-xs text-ink-3 mb-1">{group.code}</div>
-          <h1 className="text-[26px] font-bold tracking-tight leading-tight">{group.name}</h1>
+          <div className="eyebrow text-kiet-orange mb-1">{group.code}</div>
+          <h1 className="text-[28px] sm:text-[32px] font-light tracking-tight leading-tight text-primary">{group.name}</h1>
         </div>
         <PhaseTabs value={phase} onChange={setPhase} tabs={(['fyp1', 'fyp2'] as const).map((p) => ({ id: p, label: phaseLabel[p] }))} />
       </div>

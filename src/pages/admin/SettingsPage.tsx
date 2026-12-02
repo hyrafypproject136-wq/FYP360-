@@ -141,7 +141,7 @@ function MarksSettings() {
 
   return (
     <Panel title="Marks and phases">
-      {anyLocked && <p className="mb-4 text-[13px] text-ink-2 rounded-xl bg-black/[0.04] px-3.5 py-2.5">Results are published, so marking rules are locked. Unpublish them on the Results page to change the rules.</p>}
+      {anyLocked && <p className="mb-4 text-[13px] text-ink-2 rounded-xl bg-surface px-3.5 py-2.5">Results are published, so marking rules are locked. Unpublish them on the Results page to change the rules.</p>}
       <form onSubmit={save} className="flex flex-col gap-5">
         <Field label="Phase running now" hint="New meetings are recorded in this phase. Absence counts start again in each phase.">
           <select value={v.current_phase} onChange={(e) => setV({ ...v, current_phase: e.target.value })} className={inputCls}>

@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { errorMessage, setRememberMe, supabase, usernameToEmail } from '../lib/supabase'
 
@@ -18,7 +18,8 @@ interface AuthValue {
   loading: boolean
   user: SignedInUser | null
   authError: string | null
-  signInWithUsername: (username: string, password: string, remember: boolean) => Promise<void>
+  /** `allowed`: the roles picked on the login card; another role is refused. */
+  signInWithUsername: (username: string, password: string, remember: boolean, allowed?: Role[]) => Promise<void>
   signInWithGoogle: () => Promise<void>
   signOut: () => Promise<void>
   refresh: () => Promise<void>
@@ -39,9 +40,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
   const [user, setUser] = useState<SignedInUser | null>(null)
   const [authError, setAuthError] = useState<string | null>(null)
+  // True while a password sign-in is checking the account's role; stops a brief redirect.
+  const checking = useRef(false)
 
   // The role always comes from the database (whoami), never from the login form.
   const resolve = useCallback(async (session: Session | null) => {
+    if (checking.current) return
     if (!session) {
       setUser(null)
       setLoading(false)
@@ -85,11 +89,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => sub.subscription.unsubscribe()
   }, [resolve])
 
-  const signInWithUsername = async (username: string, password: string, remember: boolean) => {
+  const signInWithUsername = async (username: string, password: string, remember: boolean, allowed?: Role[]) => {
     setAuthError(null)
     setRememberMe(remember)
-    const { error } = await supabase.auth.signInWithPassword({ email: usernameToEmail(username), password })
-    if (error) throw new Error(error.message === 'Invalid login credentials' ? 'Wrong username or password.' : error.message)
+    checking.current = true
+    try {
+      const { data: signed, error } = await supabase.auth.signInWithPassword({ email: usernameToEmail(username), password })
+      if (error) throw new Error(error.message === 'Invalid login credentials' ? 'Wrong username or password.' : error.message)
+      if (allowed?.length) {
+        const { data } = await supabase.rpc('whoami').maybeSingle<WhoAmIRow>()
+        const role: Role | null = data ? (data.role === 'group' ? 'student' : data.role) : null
+        if (role && !allowed.includes(role)) {
+          await supabase.auth.signOut()
+          throw new Error(`This is ${roleLabel[role]} account. Choose "${roleLabel[role].replace(/^an? /, '')}" above and sign in again.`)
+        }
+      }
+      checking.current = false
+      await resolve(signed.session)
+    } finally {
+      checking.current = false
+    }
   }
 
   const signInWithGoogle = async () => {
@@ -125,6 +144,8 @@ export function useAuth(): AuthValue {
   if (!ctx) throw new Error('useAuth must be used inside <AuthProvider>')
   return ctx
 }
+
+const roleLabel: Record<Role, string> = { coordinator: 'an FYP Coordinator', supervisor: 'a Supervisor', jury: 'a Jury Member', student: 'a Student' }
 
 /** Where each role lands after signing in. */
 // eslint-disable-next-line react-refresh/only-export-components

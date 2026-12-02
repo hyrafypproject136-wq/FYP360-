@@ -75,7 +75,7 @@ function ProposalEditor() {
 
   return (
     <>
-      <Link to="/student/proposals" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-2 hover:text-ink mb-4"><ArrowLeft size={15} /> Proposals</Link>
+      <Link to="/student/proposals" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-3 hover:text-kiet-orange transition-colors mb-4"><ArrowLeft size={15} /> Proposals</Link>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <h1 className="text-[26px] font-bold tracking-tight">Idea {slot}</h1>
         <IdeaTabs value={slot} onChange={goTo} proposals={proposals} mark={(p) => (missingFields(p).length === 0 ? <span className="w-1.5 h-1.5 rounded-full bg-good" /> : null)} />
@@ -136,9 +136,9 @@ function ProposalEditor() {
               {form.tech_stack.length > 0 && (
                 <div className="flex gap-1.5 flex-wrap -mt-2">
                   {form.tech_stack.map((t) => (
-                    <span key={t} className="h-7 pl-2.5 pr-1 rounded-md bg-black/[0.05] text-xs font-medium flex items-center gap-1">
+                    <span key={t} className="h-7 pl-2.5 pr-1 rounded-md bg-surface text-xs font-medium flex items-center gap-1">
                       {t}
-                      <button type="button" aria-label={`Remove ${t}`} onClick={() => set('tech_stack', form.tech_stack.filter((x) => x !== t))} className="w-5 h-5 grid place-items-center rounded hover:bg-black/10 cursor-pointer"><X size={12} /></button>
+                      <button type="button" aria-label={`Remove ${t}`} onClick={() => set('tech_stack', form.tech_stack.filter((x) => x !== t))} className="w-5 h-5 grid place-items-center rounded hover:bg-surface-2 cursor-pointer"><X size={12} /></button>
                     </span>
                   ))}
                 </div>

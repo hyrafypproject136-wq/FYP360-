@@ -15,7 +15,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={toast}>
       {children}
-      <div className="fixed top-4 right-4 z-[70] flex flex-col gap-2 w-[min(360px,calc(100vw-32px))]" aria-live="polite">
+      <div className="fixed top-[84px] right-4 z-[70] flex flex-col gap-2 w-[min(360px,calc(100vw-32px))]" aria-live="polite">
         {items.map((t) => (
           <div key={t.id} className="glass-strong window-shadow rounded-2xl px-4 py-3 flex items-start gap-3 toast-in">
             <CheckCircle2 size={18} className="text-good mt-0.5 shrink-0" />

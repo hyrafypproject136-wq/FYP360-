@@ -6,6 +6,7 @@ import { loadVisibleProposals, type Proposal } from '../lib/proposalsApi'
 import { absencesIn, loadMarksData, marksConfig, type MarksData } from '../lib/marksApi'
 import { loadWorkflow, type WorkflowData } from '../lib/workflowApi'
 import { useToast } from '../components/Toast'
+import { loadJuryData, type JuryData } from '../lib/juryApi'
 
 export interface AdminData {
   groups: Group[]
@@ -17,6 +18,7 @@ export interface AdminData {
   proposals: Proposal[]
   marks: MarksData
   work: WorkflowData
+  panel: JuryData
 }
 
 interface AdminValue {
@@ -42,8 +44,8 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
 
   const reload = useCallback(async () => {
     try {
-      const [core, settings, proposals, marks, work] = await Promise.all([loadAdminData(), loadSettings().catch(() => ({})), loadVisibleProposals(), loadMarksData(), loadWorkflow()])
-      setData({ ...core, settings, proposals, marks, work })
+      const [core, settings, proposals, marks, work, panel] = await Promise.all([loadAdminData(), loadSettings().catch(() => ({})), loadVisibleProposals(), loadMarksData(), loadWorkflow(), loadJuryData()])
+      setData({ ...core, settings, proposals, marks, work, panel })
       setLoadError(null)
     } catch (e) {
       setLoadError(errorMessage(e))

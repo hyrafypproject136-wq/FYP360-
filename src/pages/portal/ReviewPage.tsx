@@ -49,11 +49,11 @@ export default function ReviewPage() {
 
   return (
     <>
-      <Link to="/staff/reviews" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-2 hover:text-ink mb-4"><ArrowLeft size={15} /> Proposal reviews</Link>
+      <Link to="/staff/reviews" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-3 hover:text-kiet-orange transition-colors mb-4"><ArrowLeft size={15} /> Proposal reviews</Link>
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 mb-5">
         <div className="min-w-0">
           <div className="flex items-center gap-2 mb-1"><span className="font-mono text-xs text-ink-3">{group.code}</span><ProposalStatusBadge status={group.proposal_status} /></div>
-          <h1 className="text-[26px] font-bold tracking-tight leading-tight">{group.name}</h1>
+          <h1 className="text-[28px] sm:text-[32px] font-light tracking-tight leading-tight text-primary">{group.name}</h1>
           <p className="text-[13px] text-ink-2 mt-1">{members.map((m) => `${m.full_name}${m.is_lead ? ' (lead)' : ''}`).join(' · ') || 'No members'}</p>
         </div>
         {canReview && (
@@ -72,11 +72,11 @@ export default function ReviewPage() {
         >
           <ProposalDetail proposal={canReview && current ? { ...current, supervisor_note: null, recommended: false } : current} slot={slot} approved={current?.id === group.approved_proposal_id} />
           {canReview && current && (
-            <div className="mt-5 pt-5 border-t border-black/5 flex flex-col gap-4">
+            <div className="mt-5 pt-5 border-t border-card-border flex flex-col gap-4">
               <Field label={`Your note on idea ${slot} (the group will see it)`}>
                 <textarea rows={3} value={notes[slot] ?? ''} onChange={(e) => setNotes({ ...notes, [slot]: e.target.value })} className={textareaCls} placeholder="Strengths, weaknesses, what to improve…" />
               </Field>
-              <label className={cx('flex items-center gap-3 rounded-xl px-3.5 py-3 cursor-pointer border transition', recommended === slot ? 'border-accent/50 bg-accent-soft' : 'border-line hover:bg-black/[0.02]')}>
+              <label className={cx('flex items-center gap-3 rounded-xl px-3.5 py-3 cursor-pointer border transition', recommended === slot ? 'border-accent/50 bg-accent-soft' : 'border-line hover:bg-surface')}>
                 <input type="radio" name="recommended" checked={recommended === slot} onChange={() => setRecommended(slot)} className="w-4 h-4 accent-[#0a72e8]" />
                 <span className="text-sm"><span className="font-semibold">Recommend this idea</span> as the group’s final year project</span>
               </label>

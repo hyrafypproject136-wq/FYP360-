@@ -4,7 +4,6 @@ import { Ban, Settings2, UsersRound } from 'lucide-react'
 import { AuthProvider, homeFor, useAuth, type Role } from './auth/AuthProvider'
 import { ToastProvider } from './components/Toast'
 import { NoticeScreen } from './components/NoticeScreen'
-import { Wallpaper } from './components/Brand'
 import { Spinner } from './components/ui'
 import { isSupabaseConfigured } from './lib/supabase'
 import LoginPage from './pages/auth/LoginPage'
@@ -43,11 +42,18 @@ const StaffChangesPage = lazy(() => import('./pages/portal/StaffChangesPage'))
 const DeliverablesPage = lazy(() => import('./pages/admin/DeliverablesPage'))
 const ChangesPage = lazy(() => import('./pages/admin/ChangesPage'))
 const AnnouncementsPage = lazy(() => import('./pages/admin/AnnouncementsPage'))
+const ConflictsPage = lazy(() => import('./pages/admin/ConflictsPage'))
+const SchedulePage = lazy(() => import('./pages/admin/SchedulePage'))
+const StaffDashboardPage = lazy(() => import('./pages/portal/StaffDashboardPage'))
+const JuryProjectsPage = lazy(() => import('./pages/portal/JuryProjectsPage'))
+const ProjectDossierPage = lazy(() => import('./pages/portal/ProjectDossierPage'))
+const EvaluationFormPage = lazy(() => import('./pages/portal/EvaluationFormPage'))
+const MyEvaluationsPage = lazy(() => import('./pages/portal/MyEvaluationsPage'))
+const StaffSettingsPage = lazy(() => import('./pages/portal/StaffSettingsPage'))
 
 const Loading = () => (
-  <div className="min-h-full grid place-items-center">
-    <Wallpaper blur />
-    <div className="glass rounded-2xl px-6"><Spinner /></div>
+  <div className="min-h-screen bg-canvas grid place-items-center">
+    <div className="bg-card border border-card-border shadow-sm rounded-2xl px-6"><Spinner /></div>
   </div>
 )
 
@@ -120,6 +126,8 @@ export default function App() {
                 <Route path="submissions" element={<DeliverablesPage />} />
                 <Route path="changes" element={<ChangesPage />} />
                 <Route path="announcements" element={<AnnouncementsPage />} />
+                <Route path="conflicts" element={<ConflictsPage />} />
+                <Route path="schedule" element={<SchedulePage />} />
                 <Route path="requests" element={<RequestsPage />} />
                 <Route path="activity" element={<ActivityPage />} />
                 <Route path="settings" element={<SettingsPage />} />
@@ -136,13 +144,18 @@ export default function App() {
                 <Route path="announcements" element={<StudentAnnouncementsPage />} />
               </Route>
               <Route path="/staff" element={<RequireRole roles={['supervisor', 'jury']}><StaffLayout /></RequireRole>}>
-                <Route index element={<StaffHomePage />} />
+                <Route index element={<StaffDashboardPage />} />
+                <Route path="groups" element={<StaffHomePage />} />
                 <Route path="reviews" element={<ReviewsPage />} />
                 <Route path="reviews/:groupId" element={<ReviewPage />} />
                 <Route path="meetings" element={<StaffMarksListPage key="meetings" mode="meetings" />} />
                 <Route path="meetings/:groupId" element={<StaffMarksPage key="meetings" mode="meetings" />} />
-                <Route path="marks" element={<StaffMarksListPage key="jury" mode="jury" />} />
-                <Route path="marks/:groupId" element={<StaffMarksPage key="jury" mode="jury" />} />
+                <Route path="projects" element={<JuryProjectsPage />} />
+                <Route path="projects/:groupId" element={<ProjectDossierPage />} />
+                <Route path="projects/:groupId/evaluate/:component" element={<EvaluationFormPage />} />
+                <Route path="evaluations" element={<MyEvaluationsPage />} />
+                <Route path="settings" element={<StaffSettingsPage />} />
+                <Route path="marks/*" element={<Navigate to="/staff/projects" replace />} />
                 <Route path="submissions" element={<StaffMarksListPage key="subs" mode="submissions" />} />
                 <Route path="submissions/:groupId" element={<StaffSubmissionsPage />} />
                 <Route path="changes" element={<StaffChangesPage />} />

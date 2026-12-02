@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { useMemo, useState, type FormEvent, type ReactNode, Fragment } from 'react'
 import { CalendarDays, CalendarPlus, FileSignature, Lock, Pencil, Save, Trash2 } from 'lucide-react'
 import type { Group, Member } from '../lib/adminApi'
 import {
@@ -57,7 +57,7 @@ const numberCls = cx(inputCls.replace('w-full', 'w-24'), 'shrink-0 text-right ta
 
 export function LockedNote({ phase }: { phase: Phase }) {
   return (
-    <p className="mb-5 flex items-center gap-2 rounded-xl bg-black/[0.04] px-3.5 py-2.5 text-[13px] text-ink-2">
+    <p className="mb-5 flex items-center gap-2 rounded-xl bg-surface px-3.5 py-2.5 text-[13px] text-ink-2">
       <Lock size={14} className="shrink-0" />
       {lockedText(phase)}
     </p>
@@ -74,10 +74,10 @@ export function AbsenceBadge({ count, limit }: { count: number; limit: number })
 /** FYP-1 / FYP-2 switch. */
 export function PhaseTabs<T extends string>({ value, onChange, tabs }: { value: T; onChange: (v: T) => void; tabs: { id: T; label: string }[] }) {
   return (
-    <div role="tablist" aria-label="Phase" className="flex gap-1 p-1 rounded-xl bg-black/[0.05] w-fit max-w-full overflow-x-auto">
+    <div role="tablist" aria-label="Phase" className="flex gap-1 p-1 rounded-xl bg-card border border-card-border shadow-xs w-fit max-w-full overflow-x-auto custom-scroll">
       {tabs.map((t) => (
         <button key={t.id} type="button" role="tab" aria-selected={value === t.id} onClick={() => onChange(t.id)}
-          className={cx('h-8 px-3 rounded-lg text-[13px] whitespace-nowrap cursor-pointer', value === t.id ? 'bg-white shadow-sm font-medium' : 'text-ink-2')}>
+          className={cx('h-8 px-3.5 rounded-lg text-[13px] whitespace-nowrap cursor-pointer transition-colors', value === t.id ? 'bg-kiet-navy text-white font-medium shadow-sm' : 'text-ink-2 hover:bg-surface hover:text-primary')}>
           {t.label}
         </button>
       ))}
@@ -140,7 +140,7 @@ function SessionDialog({
         </div>
         <div>
           <div className="text-[13px] font-medium text-ink-2 mb-2">Attendance and class marks (out of 100)</div>
-          <ul className="rounded-xl border border-line divide-y divide-black/5 bg-white/60">
+          <ul className="rounded-xl border border-line divide-y divide-card-border bg-white/60">
             {members.map((m) => {
               const r = rows[m.id]
               return (
@@ -149,7 +149,7 @@ function SessionDialog({
                     <div className="text-sm font-medium truncate">{m.full_name}</div>
                     <div className="text-xs text-ink-3 font-mono">{m.student_id}</div>
                   </div>
-                  <div role="radiogroup" aria-label={`Attendance of ${m.full_name}`} className="flex p-0.5 rounded-lg bg-black/[0.05]">
+                  <div role="radiogroup" aria-label={`Attendance of ${m.full_name}`} className="flex p-0.5 rounded-lg bg-surface">
                     {(['present', 'absent'] as const).map((s) => (
                       <button key={s} type="button" role="radio" aria-checked={r.status === s} onClick={() => setRow(m.id, { status: s })}
                         className={cx('h-7 px-2.5 rounded-md text-xs cursor-pointer capitalize', r.status === s ? (s === 'absent' ? 'bg-bad text-white font-medium' : 'bg-white shadow-sm font-medium') : 'text-ink-2')}>
@@ -228,13 +228,13 @@ export function MeetingsPanel({
         <div className="overflow-x-auto">
           <table className="w-full text-[13px]">
             <thead>
-              <tr className="text-left text-ink-3 border-b border-black/5">
+              <tr className="text-left text-ink-3 border-b border-card-border">
                 <th className="font-medium px-5 py-2.5 whitespace-nowrap">Date</th>
                 {members.map((m) => <th key={m.id} className="font-medium px-3 py-2.5 text-right whitespace-nowrap" title={m.full_name}>{m.full_name.split(' ')[0]}</th>)}
                 {editable && <th className="w-0" />}
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/5">
+            <tbody className="divide-y divide-card-border">
               {sessions.map((s) => (
                 <tr key={s.id}>
                   <td className="px-5 py-2.5">
@@ -253,7 +253,7 @@ export function MeetingsPanel({
                     <td className="px-3 py-2 whitespace-nowrap text-right">
                       {s.group_id === group.id && (
                         <>
-                          <button type="button" aria-label={`Edit meeting on ${dayLabel(s.held_on)}`} onClick={() => setDialog(s)} className="w-8 h-8 inline-grid place-items-center rounded-lg hover:bg-black/5 text-ink-2 cursor-pointer"><Pencil size={14} /></button>
+                          <button type="button" aria-label={`Edit meeting on ${dayLabel(s.held_on)}`} onClick={() => setDialog(s)} className="w-8 h-8 inline-grid place-items-center rounded-lg hover:bg-surface text-ink-2 cursor-pointer"><Pencil size={14} /></button>
                           <button type="button" aria-label={`Delete meeting on ${dayLabel(s.held_on)}`} disabled={del.busy} onClick={() => remove(s)} className="w-8 h-8 inline-grid place-items-center rounded-lg hover:bg-bad-soft text-bad cursor-pointer"><Trash2 size={14} /></button>
                         </>
                       )}
@@ -262,7 +262,7 @@ export function MeetingsPanel({
                 </tr>
               ))}
             </tbody>
-            <tfoot className="border-t border-black/10 bg-black/[0.02]">
+            <tfoot className="border-t border-card-border bg-surface">
               {showAverage && <tr>
                 <td className="px-5 py-2.5 font-semibold">Average</td>
                 {members.map((m) => <td key={m.id} className="px-3 py-2.5 text-right font-semibold tabular-nums">{fmt(calcPhase(m.id, data, cfg, phase).advisorAvg)}</td>)}
@@ -384,7 +384,7 @@ export function EvalMarksPanel({
         <p className="text-[13px] text-ink-3">No students in this group.</p>
       ) : (
         <form onSubmit={save} className="flex flex-col gap-4">
-          <ul className="rounded-xl border border-line divide-y divide-black/5 bg-white/60">
+          <ul className="rounded-xl border border-line divide-y divide-card-border bg-white/60">
             {members.map((m) => {
               const r = rows[m.id]
               return (
@@ -439,7 +439,7 @@ export function PhaseSteps({ r }: { r: PhaseResult }) {
   const scaled = r.outOf !== r.total
   return (
     <table className="w-full text-[13px]">
-      <tbody className="divide-y divide-black/5">
+      <tbody className="divide-y divide-card-border">
         {steps.map((s) => (
           <tr key={s.label}>
             <td className="py-2 pr-3 font-medium whitespace-nowrap">{s.label}</td>
@@ -454,7 +454,7 @@ export function PhaseSteps({ r }: { r: PhaseResult }) {
             <td className="py-2 text-right tabular-nums whitespace-nowrap">{fmt(r.score)} / {r.outOf}</td>
           </tr>
         )}
-        <tr className="border-t border-black/10">
+        <tr className="border-t border-card-border">
           <td className="pt-3 pr-3 font-semibold whitespace-nowrap">{phaseLabel[r.phase]} marks</td>
           <td className="pt-3 pr-3 text-ink-3">
             {r.score === null ? (scaled ? '—' : `Waiting for: ${r.missing.join(', ')}`) : scaled ? `${fmt(r.score)} ÷ ${r.outOf} × ${r.total}` : [fmt(r.advisor), ...r.parts.map((p) => fmt(p.value))].join(' + ')}
@@ -501,19 +501,19 @@ export function ResultSheet({
     if (pc) {
       const r = calcPhase(memberId, data, cfg, pc.phase)
       return [
-        <>{fmt(r.advisorAvg)}<div className="text-[11px] text-ink-3 whitespace-nowrap">{r.meetings} class{r.meetings === 1 ? '' : 'es'}</div></>,
+        <Fragment key="avg">{fmt(r.advisorAvg)}<div className="text-[11px] text-ink-3 whitespace-nowrap">{r.meetings} class{r.meetings === 1 ? '' : 'es'}</div></Fragment>,
         fmt(r.advisor),
         ...r.parts.map((p) => cellPart(p.value, p.absent)),
         ...(r.outOf !== r.total ? [fmt(r.score)] : []),
-        <span className="font-semibold">{r.final === null ? <Badge tone="grey">Incomplete</Badge> : fmt(r.final)}</span>,
+        <span key="final" className="font-semibold">{r.final === null ? <Badge tone="grey">Incomplete</Badge> : fmt(r.final)}</span>,
       ]
     }
     const f = calcFinal(memberId, data, cfg)
     return [
       fmt(f.fyp1.final),
       fmt(f.fyp2.final),
-      <span className="font-semibold">{fmt(f.total)}</span>,
-      f.passed === null ? <Badge tone="grey">Incomplete</Badge> : f.passed ? <Badge tone="green">Pass</Badge> : <Badge tone="red">Fail</Badge>,
+      <span key="total" className="font-semibold">{fmt(f.total)}</span>,
+      f.passed === null ? <Badge key="r" tone="grey">Incomplete</Badge> : f.passed ? <Badge key="r" tone="green">Pass</Badge> : <Badge key="r" tone="red">Fail</Badge>,
     ]
   }
 
@@ -521,7 +521,7 @@ export function ResultSheet({
     <div className="overflow-x-auto">
       <table className="w-full text-[13px]">
         <thead>
-          <tr className="text-left text-ink-3 border-b border-black/5">
+          <tr className="text-left text-ink-3 border-b border-card-border">
             <th className="font-medium px-5 py-2.5">Group</th>
             <th className="font-medium px-3 py-2.5">Student</th>
             {head.map((h, i) => <th key={i} className={cx('font-medium py-2.5 text-right whitespace-nowrap', i === head.length - 1 ? 'px-5' : 'px-3')}>{h}</th>)}
@@ -530,12 +530,12 @@ export function ResultSheet({
         {groups.map((g) => {
           const ms = membersOf(g.id)
           return (
-            <tbody key={g.id} className="border-b border-black/5">
+            <tbody key={g.id} className="border-b border-card-border">
               {ms.length === 0 && (
                 <tr><td className="px-5 py-2.5 font-mono text-xs font-semibold">{g.code}</td><td colSpan={head.length + 1} className="px-3 py-2.5 text-ink-3">No students</td></tr>
               )}
               {ms.map((m, i) => (
-                <tr key={m.id} className="hover:bg-black/[0.02]">
+                <tr key={m.id} className="hover:bg-surface">
                   {i === 0 && (
                     <td rowSpan={ms.length} className="px-5 py-2.5 align-top">
                       {onOpenGroup ? (

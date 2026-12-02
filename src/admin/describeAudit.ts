@@ -108,6 +108,23 @@ export function describeAudit(d: AdminData, e: AuditEntry): string {
       return `Changes requested on proposals of ${e.target}${e.details?.comment ? `: ${e.details.comment}` : ''}`
     case 'proposal.approved':
       return `Approved the official project of ${e.target}`
+    case 'jury.evaluation_submitted':
+      return `${person(d, e.actor_id) ?? 'Jury'} submitted the ${e.details?.component === 'proposal' ? 'proposal defence' : e.details?.component === 'fyp2_internal' ? 'FYP-2 internal' : 'FYP-1 internal'} evaluation of ${e.target}`
+    case 'jury.evaluation_draft':
+      return `${person(d, e.actor_id) ?? 'Jury'} saved a draft evaluation of ${e.target}`
+    case 'jury.conflict_declared':
+      return `${person(d, e.actor_id) ?? 'A jury member'} declared a conflict of interest with ${e.target}${e.details?.reason ? ` (${e.details.reason})` : ''}`
+    case 'jury.conflict_replaced':
+      return `Removed ${person(d, e.details?.jury_id) ?? 'a jury member'} from the jury of ${e.target} after a conflict`
+    case 'jury.conflict_dismissed':
+      return `Kept ${person(d, e.details?.jury_id) ?? 'a jury member'} on the jury of ${e.target} after a conflict`
+    case 'evaluation_schedule.insert':
+    case 'evaluation_schedule.update':
+      return `Set the evaluation date of ${groupCode(d, (e.details?.new as Row)?.group_id)}`
+    case 'evaluation_schedule.delete':
+      return `Removed the evaluation date of ${groupCode(d, (e.details?.old as Row)?.group_id)}`
+    case 'profile.updated':
+      return `${person(d, e.actor_id) ?? 'A staff member'} updated their profile`
     case 'account.delete':
       return `Deleted login "${e.target}"`
     default:

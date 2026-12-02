@@ -13,10 +13,10 @@ export default function StaffHomePage() {
 
   return (
     <>
-      <PageHeader title="My groups" subtitle="Groups the FYP coordinator assigned to you." />
+      <PageHeader eyebrow="Workspace" title="My groups" subtitle="Groups the FYP coordinator assigned to you." />
       {data.work.announcements.length > 0 && (
         <Panel className="mb-5" title={<span className="flex items-center gap-2"><Megaphone size={16} className="text-ink-3" />Announcements</span>}>
-          <ul className="divide-y divide-black/5 -my-1">
+          <ul className="divide-y divide-card-border -my-1">
             {data.work.announcements.slice(0, 3).map((a) => (
               <li key={a.id} className="py-3">
                 <div className="flex items-baseline justify-between gap-3"><h3 className="text-sm font-semibold">{a.title}</h3><span className="text-xs text-ink-3 whitespace-nowrap">{formatDate(a.created_at)}</span></div>
@@ -50,18 +50,21 @@ export default function StaffHomePage() {
                     <li key={m.id} className="flex items-center gap-3">
                       <Avatar name={m.full_name} size={30} />
                       <div className="min-w-0 flex-1">
-                        <div className="text-sm font-medium flex items-center gap-1.5">{m.full_name}{m.is_lead && <Crown size={13} className="text-good" aria-label="Lead" />}</div>
+                        <div className="text-sm font-medium flex items-center gap-1.5">{m.full_name}{m.is_lead && <Crown size={13} className="text-kiet-orange" aria-label="Lead" />}</div>
                         <div className="text-xs text-ink-3 font-mono">{m.student_id}</div>
                       </div>
                     </li>
                   ))}
                   {members.length === 0 && <li className="text-[13px] text-ink-3">No members yet.</li>}
                 </ul>
-                {asSupervisor && g.proposal_status !== 'not_started' && (
-                  <Link to={`/staff/reviews/${g.id}`} className="mt-4 inline-block text-[13px] font-medium text-accent">
-                    {g.proposal_status === 'submitted' ? 'Review proposals →' : 'View proposals →'}
-                  </Link>
-                )}
+                <div className="mt-4 flex flex-wrap gap-4">
+                  <Link to={`/staff/projects/${g.id}`} className="text-[13px] font-medium text-kiet-navy hover:text-kiet-orange">Project dossier →</Link>
+                  {asSupervisor && g.proposal_status !== 'not_started' && (
+                    <Link to={`/staff/reviews/${g.id}`} className="text-[13px] font-medium text-kiet-navy hover:text-kiet-orange">
+                      {g.proposal_status === 'submitted' ? 'Review proposals →' : 'View proposals →'}
+                    </Link>
+                  )}
+                </div>
               </Panel>
             )
           })}

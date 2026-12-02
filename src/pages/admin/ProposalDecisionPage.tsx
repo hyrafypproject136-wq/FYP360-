@@ -40,11 +40,11 @@ export default function ProposalDecisionPage() {
 
   return (
     <>
-      <Link to="/admin/proposals" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-2 hover:text-ink mb-4"><ArrowLeft size={15} /> Proposals</Link>
+      <Link to="/admin/proposals" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-3 hover:text-kiet-orange transition-colors mb-4"><ArrowLeft size={15} /> Proposals</Link>
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 mb-5">
         <div className="min-w-0">
           <div className="flex items-center gap-2 mb-1"><span className="font-mono text-xs text-ink-3">{group.code}</span><ProposalStatusBadge status={group.proposal_status} /></div>
-          <h1 className="text-[26px] font-bold tracking-tight leading-tight">{group.name}</h1>
+          <h1 className="text-[28px] sm:text-[32px] font-light tracking-tight leading-tight text-primary">{group.name}</h1>
           <p className="text-[13px] text-ink-2 mt-1">
             Supervisor: {profileName(data, group.supervisor_id) ?? '—'} · {membersOf(data, group.id).map((m) => m.full_name).join(', ') || 'No members'}
           </p>

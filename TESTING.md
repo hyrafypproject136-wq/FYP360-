@@ -1,10 +1,10 @@
-# How to test FYP360
+# How to test KIET FYP360
 
 ## 1. Open the app
 ```bash
-cd /Users/talha/Desktop/0.232/FYP360-main/V0.1 && npm run dev
+cd /Users/talha/Desktop/0.111/FYP360-Final && npm run dev
 ```
-Open **http://localhost:3001**.
+Open **http://localhost:3002**. On the login card, first pick your role (Student, Supervisor, Jury Member, FYP Coordinator).
 
 Tip: use one normal window and private (incognito) windows, so each role stays signed in.
 
@@ -35,7 +35,14 @@ Tip: use one normal window and private (incognito) windows, so each role stays s
 - Supervisor: **approve** the new upload.
 - Jury: **Evaluation marks** → proposal (/10) + internal (/60). **Change requests** → approve with a comment.
 
+## 6b. Jury portal (new KIET screens)
+- **Assigned projects** → **View project** opens the dossier (overview, approved proposal, team, milestones, documents).
+- **Evaluate** → give each student marks on the 4 rubric criteria (or tick *Absent*), use **Copy to all**, write comments, **Save draft**, then **Submit evaluation**.
+- **My evaluations** lists them; you can **Submit changes** until results are published.
+- **Declare conflict of interest** on the dossier → coordinator decides under **Jury conflicts**.
+
 ## 7. Admin again
+- **Evaluation schedule** → set a date and venue for each group (shown on every dashboard).
 1. **Proposals** → approve the recommended idea.
 2. **Change requests** → final approval.
 3. **Results** → check the numbers → **Publish FYP-1**.
@@ -57,6 +64,7 @@ Tip: use one normal window and private (incognito) windows, so each role stays s
 ## Developer scripts (run inside `V0.1`)
 | Command | What it does |
 |---|---|
+| `node scripts/jurytest.mjs` | 28 checks for the jury portal (run after `uiseed.mjs --rich`) |
 | `node scripts/fulltest.mjs` | 55 automatic database checks, then cleans up after itself |
 | `node scripts/uiseed.mjs --rich` | Loads ready-made test accounts (`zz-ui-…`) and a full dummy workflow |
 | `node scripts/uiseed.mjs --clean` | Removes that test data |

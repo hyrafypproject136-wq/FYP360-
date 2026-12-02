@@ -4,8 +4,10 @@ import { Calculator, Download, EyeOff, Send } from 'lucide-react'
 import { membersOf, useAdminData } from '../../admin/AdminData'
 import { calcFinal, calcPhase, fmt, marksConfig, phaseLabel, phaseOutOf, publishResults, type Phase } from '../../lib/marksApi'
 import { componentLabel } from '../../lib/marksApi'
-import { Badge, Button, EmptyState, Modal, ModalActions, Panel, cx } from '../../components/ui'
+import { Badge, Button, EmptyState, Modal, ModalActions, Panel } from '../../components/ui'
 import { PageHeader } from '../../layouts/WindowFrame'
+import { StatText, StatTile } from '../../components/kiet'
+import { Award, FileSignature, UsersRound } from 'lucide-react'
 import { PhaseTabs, ResultSheet, downloadText, resultSheetCsv, type SheetView } from '../../marks/shared'
 
 export default function ResultsPage() {
@@ -58,22 +60,19 @@ export default function ResultsPage() {
         <PhaseTabs<SheetView> value={view} onChange={setView} tabs={[{ id: 'fyp1', label: `FYP-1${cfg.published.fyp1 ? ' ✓' : ''}` }, { id: 'fyp2', label: `FYP-2${cfg.published.fyp2 ? ' ✓' : ''}` }, { id: 'final', label: 'Final' }]} />
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
-        {[
-          { label: 'Students complete', value: `${complete} / ${students.length}` },
-          view === 'final'
-            ? { label: 'Passed', value: `${passed} / ${students.length}` }
-            : { label: 'Declarations not signed', value: String(unsigned) },
-          { label: `Average (/${total})`, value: average === null ? '—' : fmt(average) },
-          view === 'final'
-            ? { label: 'Status', value: cfg.published.fyp1 && cfg.published.fyp2 ? 'Published' : 'Not published' }
-            : { label: 'Status', value: cfg.published[view] ? 'Published' : 'Not published' },
-        ].map((s) => (
-          <div key={s.label} className="rounded-2xl bg-white/75 border border-white/70 p-4">
-            <div className={cx('text-[22px] font-bold tracking-tight leading-none', s.value === 'Published' && 'text-good')}>{s.value}</div>
-            <div className="text-[13px] text-ink-2 mt-1.5">{s.label}</div>
-          </div>
-        ))}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <StatTile label="Students complete" value={`${complete}/${students.length}`} valueTone={students.length && complete === students.length ? 'good' : undefined} icon={UsersRound} />
+        {view === 'final' ? (
+          <StatTile label="Passed" value={`${passed}/${students.length}`} icon={Award} tone="green" />
+        ) : (
+          <StatTile label="Declarations not signed" value={unsigned} valueTone={unsigned ? 'warn' : undefined} icon={FileSignature} tone="amber" />
+        )}
+        <StatTile label={`Average (/${total})`} value={average === null ? '—' : fmt(average)} icon={Calculator} tone="navy" />
+        <StatText
+          label="Status"
+          value={(view === 'final' ? cfg.published.fyp1 && cfg.published.fyp2 : cfg.published[view]) ? <span className="text-good">Published</span> : 'Not published'}
+          icon={Send}
+        />
       </div>
 
       <div className="flex items-center justify-between gap-3 mb-3">

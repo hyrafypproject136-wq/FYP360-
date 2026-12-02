@@ -1,24 +1,31 @@
-import { brand, wallpaper } from '../config/brand'
+import { brand } from '../config/brand'
 import { cx } from './ui'
 
-export function LogoMark({ size = 44, className }: { size?: number; className?: string }) {
+/** Orange "K" square used in the sidebar and on the login card. */
+export function LogoMark({ size = 40, className }: { size?: number; className?: string }) {
   return (
     <span
-      aria-label={brand.appName}
-      style={{ width: size, height: size, fontSize: size * 0.48 }}
-      className={cx('rounded-full bg-[#111] text-white grid place-items-center font-extrabold tracking-tight leading-none select-none', className)}
+      aria-hidden
+      style={{ width: size, height: size, fontSize: size * 0.45 }}
+      className={cx('shrink-0 rounded-xl bg-kiet-orange text-white grid place-items-center font-bold leading-none select-none shadow-sm', className)}
     >
-      {brand.shortMark}
+      {brand.mark}
     </span>
   )
 }
 
-/** Full-screen picture behind windows. */
-export function Wallpaper({ src = wallpaper, blur = false }: { src?: string; blur?: boolean }) {
+/** Logo + name. `dark` is for the navy sidebar. */
+export function BrandLockup({ dark, sub, size = 36 }: { dark?: boolean; sub?: string; size?: number }) {
   return (
-    <div aria-hidden className="fixed inset-0 -z-10 overflow-hidden bg-[#2b2140]">
-      <img src={src} alt="" className={cx('w-full h-full object-cover', blur && 'scale-110 blur-2xl')} />
-      <div className="absolute inset-0 bg-black/10" />
+    <div className="flex items-center gap-3 min-w-0">
+      <LogoMark size={size} />
+      <div className="flex flex-col leading-tight min-w-0">
+        <span className="flex items-center gap-1.5">
+          <span className={cx('text-[18px] font-semibold tracking-tight truncate', dark ? 'text-white' : 'text-primary')}>{dark ? brand.shortName : brand.appName}</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-kiet-cyan shrink-0" />
+        </span>
+        <span className={cx('truncate', dark ? 'eyebrow text-[10px] text-white/70' : 'text-[11px] font-medium text-ink-3 tracking-wide')}>{sub ?? (dark ? 'Project portal' : brand.tagline)}</span>
+      </div>
     </div>
   )
 }

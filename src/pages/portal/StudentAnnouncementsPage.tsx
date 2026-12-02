@@ -23,7 +23,7 @@ export default function StudentAnnouncementsPage() {
           {announcements.length === 0 ? (
             <EmptyState icon={Megaphone} title="No announcements yet" />
           ) : (
-            <ul className="divide-y divide-black/5 -my-1">
+            <ul className="divide-y divide-card-border -my-1">
               {announcements.map((a) => (
                 <li key={a.id} className="py-3.5">
                   <div className="flex items-baseline justify-between gap-3">
@@ -43,7 +43,7 @@ export default function StudentAnnouncementsPage() {
             <ul className="space-y-3">
               {notices.map((n) => (
                 <li key={n.id} className="flex gap-3 text-[13px]">
-                  <span className={cx('w-1.5 h-1.5 rounded-full mt-1.5 shrink-0', n.read_at ? 'bg-black/15' : 'bg-accent')} />
+                  <span className={cx('w-1.5 h-1.5 rounded-full mt-1.5 shrink-0', n.read_at ? 'bg-ink-3/30' : 'bg-accent')} />
                   <span className="flex-1 min-w-0 text-ink">{n.message}</span>
                   <span className="text-ink-3 whitespace-nowrap">{timeAgo(n.created_at)}</span>
                 </li>

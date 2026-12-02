@@ -80,7 +80,7 @@ export function VersionList({ versions, names = {} }: { versions: Submission[]; 
   return (
     <ol className="space-y-2.5">
       {versions.map((s) => (
-        <li key={s.id} className="rounded-xl bg-black/[0.03] px-3.5 py-2.5">
+        <li key={s.id} className="rounded-xl bg-surface px-3.5 py-2.5">
           <div className="flex items-center gap-3 flex-wrap">
             <span className="text-xs font-semibold text-ink-2 whitespace-nowrap">v{s.version}</span>
             <div className="min-w-0 flex-1"><OpenFile s={s} /></div>
@@ -226,10 +226,10 @@ export function ChangeBadge({ status }: { status: ChangeRequest['status'] }) {
 function Step({ who, when, comment, tone }: { who: string; when: string | null; comment: string | null; tone: 'good' | 'bad' | 'wait' }) {
   return (
     <li className="flex gap-3">
-      <span className={cx('w-2 h-2 rounded-full mt-1.5 shrink-0', tone === 'good' ? 'bg-good' : tone === 'bad' ? 'bg-bad' : 'bg-black/15')} />
+      <span className={cx('w-2 h-2 rounded-full mt-1.5 shrink-0', tone === 'good' ? 'bg-good' : tone === 'bad' ? 'bg-bad' : 'bg-ink-3/30')} />
       <div className="text-[13px] min-w-0">
         <div className="font-medium">{who}</div>
-        {comment && <div className="mt-1 rounded-lg bg-black/[0.04] px-3 py-2 text-ink-2 whitespace-pre-line">“{comment}”</div>}
+        {comment && <div className="mt-1 rounded-lg bg-surface px-3 py-2 text-ink-2 whitespace-pre-line">“{comment}”</div>}
         {when && <div className="text-xs text-ink-3 mt-1">{formatDate(when)}</div>}
       </div>
     </li>

@@ -11,6 +11,9 @@ export interface Profile {
   username: string;
   display_name: string;
   contact_email: string | null;
+  phone?: string | null;
+  department?: string | null;
+  expertise?: string[];
   created_at: string;
 }
 

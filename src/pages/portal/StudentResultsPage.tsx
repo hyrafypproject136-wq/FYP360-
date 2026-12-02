@@ -45,10 +45,10 @@ export default function StudentResultsPage() {
               return (
                 <Panel key={m.id} title={title} action={f.passed === null ? <Badge tone="grey">Incomplete</Badge> : f.passed ? <Badge tone="green">Pass</Badge> : <Badge tone="red">Fail</Badge>}>
                   <table className="w-full text-[13px]">
-                    <tbody className="divide-y divide-black/5">
+                    <tbody className="divide-y divide-card-border">
                       <tr><td className="py-2 font-medium">FYP-1</td><td className="py-2 text-right tabular-nums">{fmt(f.fyp1.final)} / {cfg.fyp1.total}</td></tr>
                       <tr><td className="py-2 font-medium">FYP-2</td><td className="py-2 text-right tabular-nums">{fmt(f.fyp2.final)} / {cfg.fyp2.total}</td></tr>
-                      <tr className="border-t border-black/10"><td className="pt-3 font-semibold">Total</td><td className="pt-3 text-right text-base font-bold tabular-nums">{fmt(f.total)} / {f.outOf}</td></tr>
+                      <tr className="border-t border-card-border"><td className="pt-3 font-semibold">Total</td><td className="pt-3 text-right text-base font-bold tabular-nums">{fmt(f.total)} / {f.outOf}</td></tr>
                     </tbody>
                   </table>
                 </Panel>

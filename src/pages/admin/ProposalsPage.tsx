@@ -26,10 +26,10 @@ export default function ProposalsPage() {
   return (
     <>
       <PageHeader title="Proposals" subtitle="Each group sends three ideas to its supervisor. After the supervisor recommends one, you approve the official project." />
-      <div role="tablist" aria-label="Status" className="flex gap-1 p-1 rounded-xl bg-black/[0.05] w-fit max-w-full overflow-x-auto mb-4">
+      <div role="tablist" aria-label="Status" className="flex gap-1 p-1 rounded-xl bg-card border border-card-border shadow-xs w-fit max-w-full overflow-x-auto mb-4">
         {tabs.map((t) => (
           <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
-            className={cx('h-8 px-3 rounded-lg text-[13px] whitespace-nowrap cursor-pointer', tab === t.id ? 'bg-white shadow-sm font-medium' : 'text-ink-2')}>
+            className={cx('h-8 px-3 rounded-lg text-[13px] whitespace-nowrap cursor-pointer', tab === t.id ? 'bg-kiet-navy text-white shadow-sm font-medium' : 'text-ink-2 hover:bg-surface hover:text-primary')}>
             {t.label} <span className="text-ink-3">{count(t.id)}</span>
           </button>
         ))}
@@ -38,14 +38,14 @@ export default function ProposalsPage() {
         {rows.length === 0 ? (
           <EmptyState icon={FileCheck2} title="No groups here" />
         ) : (
-          <ul className="divide-y divide-black/5">
+          <ul className="divide-y divide-card-border">
             {rows.map((g) => {
               const recommended = data.proposals.find((p) => p.group_id === g.id && p.recommended)
               const official = data.proposals.find((p) => p.id === g.approved_proposal_id)
               const written = data.proposals.filter((p) => p.group_id === g.id).length
               return (
                 <li key={g.id}>
-                  <Link to={`/admin/proposals/${g.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-black/[0.025]">
+                  <Link to={`/admin/proposals/${g.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-surface">
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-semibold truncate">{g.name} <span className="font-mono text-[11px] text-ink-3 font-normal">{g.code}</span></div>
                       <div className="text-xs text-ink-3 truncate">

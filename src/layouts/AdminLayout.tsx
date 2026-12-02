@@ -1,9 +1,9 @@
 import { Outlet } from 'react-router-dom'
-import { BriefcaseBusiness, Calculator, FileCheck2, FolderUp, GitPullRequestArrow, Megaphone, GraduationCap, History, KeyRound, LayoutDashboard, Settings, UsersRound, X } from 'lucide-react'
+import { BriefcaseBusiness, Calculator, CalendarClock, FileCheck2, Flag, FolderUp, GitPullRequestArrow, Megaphone, GraduationCap, History, KeyRound, LayoutDashboard, Settings, UsersRound, X } from 'lucide-react'
 import { useAuth } from '../auth/AuthProvider'
 import { AdminDataProvider, useAdmin } from '../admin/AdminData'
 import { Button, Spinner } from '../components/ui'
-import { WindowFrame, type NavSection } from './WindowFrame'
+import { WindowFrame, type Alert, type NavSection } from './WindowFrame'
 
 function AdminShell() {
   const { user, signOut } = useAuth()
@@ -13,6 +13,7 @@ function AdminShell() {
   const noGroup = data?.members.filter((m) => !m.group_id).length ?? 0
   const changes = data?.work.changes.filter((c) => c.status === 'pending_coordinator').length ?? 0
   const toApprove = data?.groups.filter((g) => g.status === 'active' && g.proposal_status === 'supervisor_endorsed').length ?? 0
+  const conflicts = data?.panel.conflicts.filter((c) => c.status === 'open').length ?? 0
 
   const sections: NavSection[] = [
     { title: 'Overview', items: [{ to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true }] },
@@ -29,6 +30,7 @@ function AdminShell() {
       items: [
         { to: '/admin/proposals', label: 'Proposals', icon: FileCheck2, badge: toApprove },
         { to: '/admin/submissions', label: 'Submissions', icon: FolderUp },
+        { to: '/admin/schedule', label: 'Evaluation schedule', icon: CalendarClock },
         { to: '/admin/results', label: 'Results', icon: Calculator },
       ],
     },
@@ -36,6 +38,7 @@ function AdminShell() {
       title: 'Inbox',
       items: [
         { to: '/admin/changes', label: 'Change requests', icon: GitPullRequestArrow, badge: changes },
+        { to: '/admin/conflicts', label: 'Jury conflicts', icon: Flag, badge: conflicts },
         { to: '/admin/requests', label: 'Password requests', icon: KeyRound, badge: openRequests },
         { to: '/admin/announcements', label: 'Announcements', icon: Megaphone },
       ],
@@ -49,10 +52,17 @@ function AdminShell() {
     },
   ]
 
-  const subtitle = data?.settings.current_semester ? `Admin · ${data.settings.current_semester}` : 'Admin'
+  const alerts: Alert[] = []
+  if (toApprove) alerts.push({ id: 'prop', title: `${toApprove} proposal${toApprove === 1 ? '' : 's'} to approve`, detail: 'Supervisors recommended an idea.', to: '/admin/proposals' })
+  if (conflicts) alerts.push({ id: 'conf', title: `${conflicts} jury conflict${conflicts === 1 ? '' : 's'} declared`, detail: 'Replace the jury member or keep them.', to: '/admin/conflicts' })
+  if (changes) alerts.push({ id: 'chg', title: `${changes} change request${changes === 1 ? '' : 's'} need your decision`, to: '/admin/changes' })
+  if (openRequests) alerts.push({ id: 'pw', title: `${openRequests} password request${openRequests === 1 ? '' : 's'}`, to: '/admin/requests' })
+  if (noGroup) alerts.push({ id: 'ng', title: `${noGroup} student${noGroup === 1 ? '' : 's'} not in a group`, to: '/admin/students' })
+
+  const footer = data ? [data.settings.current_semester, data.settings.academic_year].filter(Boolean).join(" · ") : undefined
 
   return (
-    <WindowFrame sections={sections} subtitle={subtitle} userName={user?.displayName || 'Coordinator'} userRole="FYP Coordinator" onSignOut={signOut}>
+    <WindowFrame sections={sections} portal="Coordinator Portal" footer={footer} userName={user?.displayName || 'Coordinator'} userRole="FYP Coordinator" settingsTo="/admin/settings" alerts={alerts} onSignOut={signOut}>
       {actionError && (
         <div role="alert" className="mb-5 flex items-start gap-3 rounded-xl bg-bad-soft text-bad px-4 py-3 text-[13px]">
           <span className="flex-1">{actionError}</span>

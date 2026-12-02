@@ -25,13 +25,14 @@ async function clean() {
   for (const p of profs ?? []) await admin.auth.admin.deleteUser(p.id)
   await admin.from('audit_log').delete().or('target.like.zz-ui-%,details->new->>name.like.ZZ UI%,details->old->>name.like.ZZ UI%,details->new->>email.like.zz-ui-%,details->old->>email.like.zz-ui-%')
   await admin.from('password_reset_requests').delete().in('identifier', ['test-request', 'test-check'])
+  await sql("delete from notifications where message like '%ZZ UI%'")
   if (fs.existsSync(STATE)) {
     const st = JSON.parse(fs.readFileSync(STATE, 'utf8'))
     const ids = (profs ?? []).map((p) => `'${p.id}'`).join(',') || "'00000000-0000-0000-0000-000000000000'"
     await sql(`delete from audit_log where id > ${st.audit} and (actor_id is null or actor_id in (${ids}))`)
     await sql(`select setval('group_code_seq', ${st.seq.last_value}, ${st.seq.is_called})`)
-    await sql("update app_settings set value = 'false' where key in ('fyp1_published', 'fyp2_published')")
-    await sql("update app_settings set value = 'fyp1' where key = 'current_phase'")
+    // Put back the settings exactly as they were before the seed.
+    for (const [k, v] of Object.entries(st.settings ?? {})) await sql(`update app_settings set value = '${String(v).replace(/'/g, "''")}' where key = '${k}'`)
     fs.unlinkSync(STATE)
   }
   console.log('cleaned', (profs ?? []).length, 'test logins')
@@ -39,7 +40,11 @@ async function clean() {
 if (process.argv.includes('--clean')) { await clean(); process.exit(0) }
 
 await clean()
-fs.writeFileSync(STATE, JSON.stringify({ audit: (await sql('select coalesce(max(id), 0) m from audit_log'))[0].m, seq: (await sql('select last_value, is_called from group_code_seq'))[0] }))
+if (!fs.existsSync(STATE)) fs.writeFileSync(STATE, JSON.stringify({
+  audit: (await sql('select coalesce(max(id), 0) m from audit_log'))[0].m,
+  seq: (await sql('select last_value, is_called from group_code_seq'))[0],
+  settings: Object.fromEntries((await sql("select key, value from app_settings where key in ('fyp1_published', 'fyp2_published', 'current_phase')")).map((r) => [r.key, r.value])),
+}))
 async function login(username, role, display) {
   const { data, error } = await admin.auth.admin.createUser({ email: `${username}@login.fyp360.app`, password: PW, email_confirm: true })
   if (error) throw error
@@ -94,5 +99,7 @@ if (process.argv.includes('--rich')) {
   must(await J.rpc('save_evaluation_marks', { p_group_id: g.id, p_component: 'proposal', p_rows: ms.map((m, i) => ({ member_id: m.id, marks: 7 + i, absent: false })) }), 'jury')
   must(await G.rpc('create_change_request', { p_title: 'Use Supabase instead of Firebase', p_details: 'Supabase gives us SQL and row level security, which fits our project better.' }), 'change')
   must(await K.from('announcements').insert({ title: 'ZZ UI Proposal defence on 5 September', body: 'Venue: North Campus\nTime: 9:00 AM – 3:00 PM' }), 'announce')
+  // The announcement trigger notifies every active group; keep real groups out of the test.
+  await sql("delete from notifications where message like '%ZZ UI%' and group_id in (select id from groups where name not like 'ZZ UI%')")
   console.log('rich test data added')
 }

@@ -4,6 +4,7 @@ import { ArrowLeft, Crown, UsersRound } from 'lucide-react'
 import { membersOf, profileName, useAdminData } from '../../admin/AdminData'
 import { calcPhase, marksConfig, phaseLabel, type Phase } from '../../lib/marksApi'
 import { EmptyState, Panel } from '../../components/ui'
+import { JuryFeedback } from '../../components/JuryFeedback'
 import { AbsenceBadge, DeclarationPanel, EvalMarksPanel, LockedNote, MeetingsPanel, PhaseSteps, PhaseTabs } from '../../marks/shared'
 
 /** One group's marks. The coordinator can correct any of them, and enters external marks. */
@@ -25,11 +26,11 @@ export default function ResultsGroupPage() {
 
   return (
     <>
-      <Link to="/admin/results" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-2 hover:text-ink mb-4"><ArrowLeft size={15} /> Results</Link>
+      <Link to="/admin/results" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-3 hover:text-kiet-orange transition-colors mb-4"><ArrowLeft size={15} /> Results</Link>
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
         <div className="min-w-0">
-          <div className="font-mono text-xs text-ink-3 mb-1">{group.code}</div>
-          <h1 className="text-[26px] font-bold tracking-tight leading-tight">{group.name}</h1>
+          <div className="eyebrow text-kiet-orange mb-1">{group.code}</div>
+          <h1 className="text-[28px] sm:text-[32px] font-light tracking-tight leading-tight text-primary">{group.name}</h1>
           <p className="text-[13px] text-ink-2 mt-1">Supervisor: {profileName(data, group.supervisor_id) ?? '—'} · Jury: {jury.length ? jury.join(', ') : '—'}</p>
         </div>
         <PhaseTabs value={phase} onChange={setPhase} tabs={(['fyp1', 'fyp2'] as const).map((p) => ({ id: p, label: phaseLabel[p] }))} />
@@ -56,6 +57,12 @@ export default function ResultsGroupPage() {
             <EvalMarksPanel key={`${p.component}-${group.id}`} group={group} members={members} component={p.component} data={data.marks} cfg={cfg} editable={!locked} onSaved={done} />
           ))}
         </div>
+        <JuryFeedback
+          evaluations={data.panel.evaluations.filter((e) => e.group_id === group.id && cfg[phase].parts.some((p) => p.component === e.component))}
+          members={members}
+          staff={data.profiles}
+          settings={data.settings}
+        />
       </div>
     </>
   )

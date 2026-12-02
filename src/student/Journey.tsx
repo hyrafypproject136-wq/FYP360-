@@ -38,8 +38,8 @@ export function Journey({ data }: { data: StudentData }) {
         <ol className="grid sm:grid-cols-2 gap-2">
           {steps.map((s, i) => (
             <li key={s.title}>
-              <Link to={s.to} className={cx('flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-black/[0.035]', s.state === 'now' && 'bg-accent-soft hover:bg-accent-soft')}>
-                <span className={cx('w-6 h-6 rounded-full grid place-items-center text-[11px] font-semibold shrink-0', s.state === 'done' ? 'bg-good text-white' : s.state === 'now' ? 'bg-accent text-white' : 'bg-black/[0.06] text-ink-2')}>
+              <Link to={s.to} className={cx('flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-surface', s.state === 'now' && 'bg-accent-soft hover:bg-accent-soft')}>
+                <span className={cx('w-6 h-6 rounded-full grid place-items-center text-[11px] font-semibold shrink-0', s.state === 'done' ? 'bg-good text-white' : s.state === 'now' ? 'bg-accent text-white' : 'bg-surface text-ink-2')}>
                   {s.state === 'done' ? <Check size={13} strokeWidth={3} /> : i + 1}
                 </span>
                 <span className="min-w-0">
@@ -58,7 +58,7 @@ export function Journey({ data }: { data: StudentData }) {
           <ul className="space-y-2.5">
             {upcoming.map(({ d, due, state }) => (
               <li key={d.id}>
-                <Link to="/student/submissions" className="flex items-center gap-3 rounded-lg -mx-2 px-2 py-1.5 hover:bg-black/[0.035]">
+                <Link to="/student/submissions" className="flex items-center gap-3 rounded-lg -mx-2 px-2 py-1.5 hover:bg-surface">
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13px] font-medium truncate">{d.title}</span>
                     <span className="block text-xs text-ink-3">{state === 'changes_requested' ? 'Upload a new version' : timeLeft(due)}</span>

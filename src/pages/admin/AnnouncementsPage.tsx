@@ -39,7 +39,7 @@ export default function AnnouncementsPage() {
           {data.work.announcements.length === 0 ? (
             <EmptyState icon={Megaphone} title="No announcements yet" />
           ) : (
-            <ul className="divide-y divide-black/5 -my-1">
+            <ul className="divide-y divide-card-border -my-1">
               {data.work.announcements.map((a) => (
                 <li key={a.id} className="py-3.5 flex gap-3">
                   <div className="flex-1 min-w-0">
